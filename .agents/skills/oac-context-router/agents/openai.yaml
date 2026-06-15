@@ -3,4 +3,4 @@ interface:
   short_description: "Route context and external docs"
   default_prompt: "Use $oac-context-router to select relevant project pattern docs before a complex implementation task."
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false

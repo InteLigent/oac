@@ -4,9 +4,32 @@ Owner: local agent workflow
 Scope: durable context routing for Codex work in `oac_codex`
 Valid until: 2026-09-12
 
-This manifest is intentionally compact. It routes to stable project-pattern docs only; use normal code search for volatile implementation details.
+This manifest is the top-level context index for the OAC-to-Codex starter kit. It routes to stable project-pattern docs and source anchors only; use normal code search for volatile implementation details.
 
-## Routes
+## Context Roots
+
+- Local project context: `.agents/context/`
+- Shared OAC/Codex core context: not configured
+- OAC source reference: `/Users/vaceslav/Projects/opencode/OpenAgentsControl`
+
+Shared core context, when configured later, may fill only generic `core/` standards and workflow gaps. Never use shared/global context as fallback for project-specific architecture, domain rules, API routes, schemas, local test commands, deployment, or feature behavior.
+
+## Structure
+
+```text
+.agents/context/
+|-- navigation.md          # this manifest
+`-- project/README.md      # local OAC porting context and source anchors
+```
+
+Planned-but-not-created context categories:
+
+- `core/` - generic coding, testing, review, documentation, and workflow standards
+- `project/` - project-specific architecture, workflows, API patterns, and local conventions
+
+Do not assume planned categories exist. Verify paths before recommending them.
+
+## Quick Routes
 
 | Task signal | Start here | Then read if needed |
 | --- | --- | --- |
@@ -23,13 +46,27 @@ This manifest is intentionally compact. It routes to stable project-pattern docs
 | OAC evals or behavior tests | `.agents/context/project/README.md` | `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/context/openagents-repo/core-concepts/evals.md` |
 | Haft reasoning state | `.haft/decisions/dec-20260612-4eaf4543.md` | `.haft/solutions/sol-20260612-50497db7.md` |
 
+## Categories
+
+**project/** - Local durable context for this starter kit. Start with `.agents/context/project/README.md`.
+
+**skills/** - Codex-native OAC workflow instructions. Use `.agents/skills/oac-openagent-router/SKILL.md` as the top-level route selector, then inspect focused `oac-*` skills only when that route applies.
+
+**oac-source/** - Source reference material in `/Users/vaceslav/Projects/opencode/OpenAgentsControl`. Treat it as behavior evidence for porting, not as target filesystem layout.
+
+**haft/** - Decision memory and rationale. Use only when the task asks for decision state, rationale, or governance context.
+
 ## Router Rules
 
 - Invoke `oac-context-router` only for complex, cross-file, convention-sensitive, or explicitly routed tasks.
+- Treat `oac-context-router` as a downstream skill; `oac-openagent-router` is the top-level route selector.
 - Invoke `oac-openagent-router` for top-level OAC-style route selection.
 - Invoke `oac-complex-coder` for multi-file, dependency-ordered, or high-uncertainty implementation work.
 - Invoke `oac-external-docs` before implementation depends on current third-party library/API behavior.
 - Invoke `oac-verify-review` before calling complex work complete.
+- Search internal context coverage before requiring external docs.
+- Use shared core context only if configured and only for generic standards/workflows.
+- Never use shared/global context as fallback for project-specific facts.
 - Keep selected context under 5 files unless the operator asks for a full audit.
 - Verify paths before recommending them.
 - Update this manifest when adding durable context docs; keep it under 120 lines.
