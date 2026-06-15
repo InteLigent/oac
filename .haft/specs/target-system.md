@@ -28,11 +28,11 @@ target_refs:
   - .haft/decisions/dec-20260612-4eaf4543.md
   - .haft/decisions/dec-20260612-0a9d7366.md
 evidence_required:
-  - Drafted skills and context files exist for the selected hybrid router + complex-coder architecture.
+  - Drafted skills and context files exist for the selected hybrid oac-openagent-router, oac-context-router, oac-complex-coder, oac-external-docs, and oac-verify-review architecture.
   - Simple and complex dry runs can show when each workflow path is used.
 ```
 
-This project exists to turn OpenAgentsControl ideas into Codex CLI-native workflow carriers: project instructions, skills, context routing, and haft decision records. After the system is in place, a Codex coding session should have explicit project rules, a lightweight context-routing path, and a heavier complex-coder path without copying OpenCode-specific agent files.
+This project exists to turn OpenAgentsControl ideas into Codex CLI-native workflow carriers: project instructions, skills, context routing, external-doc checks, verification, and haft decision records. After the system is in place, a Codex coding session should have explicit project rules, a lightweight context-routing path, a current-docs path for third-party APIs, a heavier oac-complex-coder path, and a verification/review path without copying OpenCode-specific agent files.
 
 **Who:** Developer/operator using Codex CLI to do controlled software-development work.
 
@@ -95,8 +95,11 @@ supersedes: []
 terms:
   - Codex CLI
   - workflow carrier
-  - context-router
-  - complex-coder
+  - oac-context-router
+  - oac-openagent-router
+  - oac-complex-coder
+  - oac-external-docs
+  - oac-verify-review
 target_refs:
   - "L-TS-boundary-definition"
   - "A-TS-boundary-admissibility"
@@ -108,7 +111,7 @@ evidence_required:
   - Dry runs show that simple tasks and complex tasks use different workflow paths.
 ```
 
-In scope: local Codex governance and workflow carriers for the OAC-to-Codex adaptation. This includes `AGENTS.md`, `.codex/config.toml`, planned `.agents/skills/*`, planned `.agents/context/*`, and `.haft/*` artifacts that explain and verify the workflow.
+In scope: local Codex governance and workflow carriers for the OAC-to-Codex adaptation. This includes `AGENTS.md`, `.codex/config.toml`, OAC-prefixed `.agents/skills/oac-*` skills, planned `.agents/context/*`, and `.haft/*` artifacts that explain and verify the workflow.
 
 Out of scope: OpenCode runtime behavior, direct cloning of `.opencode` agent semantics, product application code, remote CI/release automation, and any mechanism that binds architectural decisions without explicit `$h-decide`.
 
@@ -134,12 +137,12 @@ depends_on:
 supersedes: []
 terms:
   - MVI
-  - context-router
+  - oac-context-router
   - context file
 target_refs:
   - .haft/decisions/dec-20260612-4eaf4543.md
 evidence_required:
-  - context-router skill exists.
+  - oac-context-router skill exists.
   - Router dry runs avoid trivial-task overhead and select relevant context for complex tasks.
 ```
 
@@ -168,13 +171,15 @@ depends_on:
   - TS.environment-change.001
 supersedes: []
 terms:
-  - complex-coder
-  - openagent-router
+  - oac-complex-coder
+  - oac-openagent-router
+  - oac-external-docs
+  - oac-verify-review
   - subagent
 target_refs:
   - .haft/decisions/dec-20260612-0a9d7366.md
 evidence_required:
-  - complex-coder skill exists.
+  - oac-complex-coder skill exists.
   - Multi-file dry runs produce plan, context selection, implementation steps, and verification summary.
 ```
 
@@ -185,3 +190,37 @@ evidence_required:
 **Why it matters:** OAC's useful control loop is most valuable on larger tasks; forcing it onto small tasks would add ceremony without improving output.
 
 **Acceptance signal:** Complex-task dry runs produce explicit planning and verification artifacts without duplicating Codex permission enforcement in prompt text.
+
+## TS.use-case.003 External documentation and verification paths
+
+```yaml spec-section
+id: TS.use-case.003
+spec: target-system
+kind: capability
+title: External documentation and verification paths
+statement_type: explanation
+claim_layer: carrier
+carrier_claim_allowed: true
+owner: human
+status: active
+valid_until: 2026-09-12T00:00:00Z
+depends_on:
+  - TS.environment-change.001
+supersedes: []
+terms:
+  - oac-external-docs
+  - oac-verify-review
+target_refs:
+  - .haft/decisions/dec-20260612-0a9d7366.md
+evidence_required:
+  - oac-external-docs skill exists and states live-doc source requirements.
+  - oac-verify-review skill exists and states validation/residual-risk reporting requirements.
+```
+
+**Who:** Codex operator implementing or reviewing work that depends on current third-party APIs or needs final validation.
+
+**What they do:** Check current external documentation before API-sensitive implementation and verify completed changes before calling work done.
+
+**Why it matters:** OAC's ExternalScout/TestEngineer split prevents stale API assumptions and hidden verification gaps; Codex needs the same boundary expressed as skills.
+
+**Acceptance signal:** A routed task can require external docs before implementation and can hand off to verification with explicit checks and residual risk.

@@ -66,7 +66,7 @@ The enabling system is layered by responsibility, not by folder:
 1. Human governance layer: the operator accepts or rejects binding choices through `$h-decide` and approves spec baselines.
 2. Durable reasoning layer: haft stores ProblemCards, SolutionPortfolios, DecisionRecords, spec sections, baselines, and later verification evidence.
 3. Codex runtime layer: Codex CLI reads `AGENTS.md`, skills, context carriers, MCP tools, and permissions to perform work.
-4. Workflow carrier layer: planned skills and context docs implement the selected hybrid context-router and complex-coder workflows.
+4. Workflow carrier layer: planned skills and context docs implement the selected hybrid `oac-openagent-router`, `oac-context-router`, `oac-complex-coder`, `oac-external-docs`, and `oac-verify-review` workflows.
 5. Verification layer: dry runs, tests where available, and `$h-verify` check whether the chosen workflow actually improves task execution.
 
 Dependency direction is one-way: workflow carriers should trace upward to decisions and spec sections; decisions should not depend on unreviewed future skill text as their authority.
@@ -135,8 +135,11 @@ supersedes: []
 terms:
   - Codex CLI
   - carrier
-  - context-router
-  - complex-coder
+  - oac-context-router
+  - oac-openagent-router
+  - oac-complex-coder
+  - oac-external-docs
+  - oac-verify-review
   - DecisionRecord
 target_refs:
   - "L-ES-effects-definition"
@@ -153,11 +156,15 @@ Human operator: may approve spec baselines, invoke `$h-decide`, invoke `$h-commi
 
 Codex main agent: may read repository files, draft carriers, edit workspace files when the task or commission authorizes it, and run verification commands within the sandbox. It must ask before remote mutation, destructive actions, dependency/network operations that require escalation, or major refactors not already authorized.
 
-context-router: read-only. It may inspect `AGENTS.md`, context manifests, spec files, decisions, and relevant source files to return context references. It must not edit files, run implementation commands, or make binding decisions.
+oac-context-router: read-only. It may inspect `AGENTS.md`, context manifests, spec files, decisions, and relevant source files to return context references. It must not edit files, run implementation commands, or make binding decisions.
 
-openagent-router: routing-only unless the selected route is a trivial direct answer. It may classify the request and select a workflow path. It must not absorb implementation policy that belongs in helper skills or `AGENTS.md`.
+oac-openagent-router: routing-only unless the selected route is a trivial direct answer. It may classify the request and select a workflow path. It must not absorb implementation policy that belongs in helper skills or `AGENTS.md`.
 
-complex-coder: bounded mutation. It may plan and implement multi-file work only inside the authorized workspace and scope. It must preserve approval gates for risky actions and must verify before calling work complete.
+oac-complex-coder: bounded mutation. It may plan and implement multi-file work only inside the authorized workspace and scope. It must preserve approval gates for risky actions and must verify before calling work complete.
+
+oac-external-docs: evidence-gathering boundary. It may check current official third-party documentation and optionally write concise temporary notes under `.tmp/external-context/`. It must not copy external docs into durable project context.
+
+oac-verify-review: validation and review boundary. It may run or recommend tests, lint, typecheck, build checks, and diff review. It must report failed or skipped verification and residual risk.
 
 Subagents: read-only by default unless a commission or explicit task grants a narrow write scope. Their outputs are advisory; the main agent remains responsible for integrating changes and surfacing verification.
 

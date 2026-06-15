@@ -9,3 +9,12 @@ HAFT_PROJECT_ROOT = "."
 
 [mcp_servers.haft.tools.haft_refresh]
 approval_mode = "approve"
+
+[mcp_servers.haft.tools.haft_query]
+approval_mode = "approve"
+
+[mcp_servers.haft.tools.haft_decision]
+approval_mode = "approve"
+
+[mcp_servers.haft.tools.haft_solution]
+approval_mode = "approve"

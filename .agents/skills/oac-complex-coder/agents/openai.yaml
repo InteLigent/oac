@@ -1,0 +1,6 @@
+interface:
+  display_name: "OAC Complex Coder"
+  short_description: "Plan and verify complex coding"
+  default_prompt: "Use $oac-complex-coder to plan, implement, and verify a complex multi-file coding task."
+policy:
+  allow_implicit_invocation: true

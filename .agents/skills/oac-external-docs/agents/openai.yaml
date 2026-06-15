@@ -1,0 +1,6 @@
+interface:
+  display_name: "OAC External Docs"
+  short_description: "Check live external docs"
+  default_prompt: "Use $oac-external-docs to verify current library documentation before implementation."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,43 @@
+# OpenAgentsControl Porting Context
+
+Owner: local agent workflow
+Scope: stable routing notes for porting OAC workflow ideas into Codex
+Source corpus: `/Users/vaceslav/Projects/opencode/OpenAgentsControl`
+Valid until: 2026-09-12
+
+## Stable Claims
+
+- OAC's useful transferable mechanism is minimal context selection before complex work.
+- The OpenCode-specific `ContextScout` subagent should not be copied directly into Codex as a mandatory preflight.
+- Codex already has AGENTS.md and skill progressive disclosure; the router should select extra project-pattern docs only when those primitives are not enough.
+- Router output is a ranked list of references. Implementation remains the main agent's work.
+- Context files should capture durable conventions and routing hints, not source-code snapshots.
+
+## OAC Source Anchors
+
+- OpenAgent routing: `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/agent/core/openagent.md`
+- OpenCoder complex workflow: `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/agent/core/opencoder.md`
+- Context map: `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/context/navigation.md`
+- ContextScout behavior: `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/agent/subagents/core/contextscout.md`
+- ExternalScout behavior: `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/agent/subagents/core/externalscout.md`
+- TestEngineer behavior: `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/agent/subagents/code/test-engineer.md`
+- OAC orientation: `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/context/openagents-repo/quick-start.md`
+- Agent model: `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/context/openagents-repo/core-concepts/agents.md`
+- Skill creation: `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/context/openagents-repo/guides/adding-skill-basics.md`
+- Registry model: `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/context/openagents-repo/core-concepts/registry.md`
+- Eval model: `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/context/openagents-repo/core-concepts/evals.md`
+- Project orchestration skill: `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/skill/project-orchestration/SKILL.md`
+- Eval docs: `/Users/vaceslav/Projects/opencode/OpenAgentsControl/evals/README.md`
+
+## Translation Rules
+
+- Prefer Codex skills over OpenCode agents when the behavior is procedural and reusable.
+- Prefer `.agents/context/navigation.md` over a large copied `.opencode/context/` tree.
+- Keep `oac-openagent-router` as route selection only; implementation belongs in focused helper skills.
+- Keep `oac-context-router` read-only; it selects minimum useful project context.
+- Keep `oac-external-docs` temporary/cacheable; do not copy external docs into durable project context.
+- Keep `oac-complex-coder` as the heavyweight path for complex work, not the default for simple edits.
+- Keep `oac-verify-review` responsible for final validation and residual risk reporting.
+- Preserve human approval for large refactors, remote pushes, and architecture binding decisions.
+- Use haft for durable reasoning; do not replace DecisionRecords with router notes.
+- Treat OAC docs as source references. Check the live OAC path before relying on them.

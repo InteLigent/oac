@@ -1,0 +1,6 @@
+interface:
+  display_name: "OAC OpenAgent Router"
+  short_description: "Dispatch OAC Codex workflows"
+  default_prompt: "Use $oac-openagent-router to choose the right OAC workflow before handling a coding request."
+policy:
+  allow_implicit_invocation: true
