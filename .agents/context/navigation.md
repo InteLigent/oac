@@ -60,9 +60,14 @@ Do not assume planned categories exist. Verify paths before recommending them.
 
 - Invoke `oac-context-router` only for complex, cross-file, convention-sensitive, or explicitly routed tasks.
 - Treat `oac-context-router` as a downstream skill; `oac-openagent-router` is the top-level route selector.
+- Route by context risk, not only by file count; one-file changes may still need MVI context.
+- Use `simple-local-edit` only when minimum local context is enough: target file, surrounding code, nearby pattern if style matters, tests/callers if behavior changes.
+- Use `context-then-simple-edit` when implementation is small but project conventions, standards, or domain rules matter.
+- Use `context-then-complex-work` when context risk combines with multi-file, architectural, dependency-ordered, or high-uncertainty work.
 - Invoke `oac-openagent-router` for top-level OAC-style route selection.
 - Invoke `oac-complex-coder` for multi-file, dependency-ordered, or high-uncertainty implementation work.
-- Invoke `oac-external-docs` before implementation depends on current third-party library/API behavior.
+- Invoke `oac-external-docs` directly when current external API behavior is the primary risk.
+- Invoke `oac-context-router` before `oac-external-docs` when project conventions, internal coverage, or MVI context may affect how the external API should be used.
 - Invoke `oac-verify-review` before calling complex work complete.
 - Search internal context coverage before requiring external docs.
 - Use shared core context only if configured and only for generic standards/workflows.

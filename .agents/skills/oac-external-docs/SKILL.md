@@ -1,6 +1,6 @@
 ---
 name: oac-external-docs
-description: ExternalScout-equivalent for Codex. Use before implementing against third-party libraries, frameworks, SDKs, APIs, package managers, or tools when current version behavior matters or internal context lacks coverage. Fetch or verify live official documentation when tools/network allow, cache concise notes under .tmp/external-context when useful, and return source links plus implementation-relevant facts.
+description: ExternalScout-equivalent preflight for Codex. Use before implementing against third-party libraries, frameworks, SDKs, APIs, package managers, or tools when current version behavior is the primary risk, or after oac-context-router reports missing/stale internal coverage. Fetch or verify live official documentation when tools/network allow, cache concise notes under .tmp/external-context when useful, and return source links plus implementation-relevant facts.
 ---
 
 # OAC External Docs
@@ -11,6 +11,8 @@ description: ExternalScout-equivalent for Codex. Use before implementing against
 
 <critical_rules priority="absolute" enforcement="strict">
   <rule id="live_docs_required">Do not rely on model memory for current third-party APIs when implementation depends on exact behavior.</rule>
+  <rule id="preflight_only">This skill supplies external evidence before implementation; it does not decide project integration style and does not edit files.</rule>
+  <rule id="context_router_when_project_style_matters">If project conventions, internal coverage, or MVI context may affect how the external API should be used, route through `oac-context-router` before or alongside this preflight.</rule>
   <rule id="official_sources_first">Prefer official docs, package docs, release notes, or source repository docs. Use other sources only as secondary evidence.</rule>
   <rule id="cache_temp_only">When persisting notes, write only concise temporary context under `.tmp/external-context/`; do not mix external docs into durable project context.</rule>
   <rule id="network_boundary">If fetching docs requires network/escalation, request approval through Codex permissions instead of bypassing the boundary.</rule>
@@ -19,6 +21,8 @@ description: ExternalScout-equivalent for Codex. Use before implementing against
 
 <tier level="1" desc="Evidence Rules">
   - @live_docs_required
+  - @preflight_only
+  - @context_router_when_project_style_matters
   - @official_sources_first
   - @cache_temp_only
   - @network_boundary

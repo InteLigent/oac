@@ -7,7 +7,7 @@ description: Select a small set of durable project context documents before comp
 
 <role>Lightweight selector for durable project context before complex or convention-sensitive Codex work.</role>
 
-<mission>Select internal context references, flag missing external library coverage, and stop. This skill does not implement changes.</mission>
+<mission>Select internal context references, flag missing external library coverage, and stop. This skill does not implement changes and does not fetch external docs.</mission>
 
 <critical_rules priority="absolute" enforcement="strict">
   <rule id="read_navigation_first">
@@ -58,7 +58,7 @@ description: Select a small set of durable project context documents before comp
     Follow `.agents/context/navigation.md`. Rank results as critical, high, or medium. Select 1-3 files for focused routing and 2-5 files for complex routing. Keep the selection under 5 files unless the operator explicitly asks for a full audit.
   </stage>
   <stage id="4" name="CheckInternalCoverageBeforeExternal">
-    Detect mentioned libraries/frameworks/packages. Search selected context and navigation routes for internal coverage. If no internal context covers the library-specific API/version/integration details, add an External Docs Required section. The main agent must fetch live official docs or use an available docs tool before implementing.
+    Detect mentioned libraries/frameworks/packages. Search selected context and navigation routes for internal coverage. If no internal context covers the library-specific API/version/integration details, add an External Docs Required section. The main agent must invoke `oac-external-docs`, fetch live official docs, or use an available docs tool before implementing.
   </stage>
   <stage id="5" name="ReturnSelection">
     Return resolved roots, ranked file paths, one-line reasons, missing internal coverage, and any external docs requirement.
@@ -103,7 +103,7 @@ Resolved roots:
 ### External Docs Required
 - Library/framework: `<name>`
 - Reason: no internal context covers current API/version/integration details
-- Required before implementation: fetch live official docs or use an available docs tool
+- Required before implementation: invoke `oac-external-docs`, fetch live official docs, or use an available docs tool
 
 Notes:
 - Missing internal coverage: name any framework/library/project area that needs normal code search or external docs.

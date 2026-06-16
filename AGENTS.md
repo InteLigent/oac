@@ -30,6 +30,15 @@ All OAC-derived local skills use the `oac-` prefix:
 - `oac-complex-coder` handles complex multi-file work with planning, incremental execution, optional subagents, and verification.
 - `oac-verify-review` validates changes and reports residual risk.
 
+## Minimum Context Discipline
+
+- Never make blind implementation edits. Read the target file and surrounding code before changing it.
+- For simple local edits, also inspect a nearby pattern when style matters and tests/callers when behavior changes.
+- Use `oac-context-router` by context risk, not file count. One-file changes still need MVI context when project conventions, architecture, domain rules, API contracts, tests, build, release, docs, auth, security, database, migrations, or unfamiliar modules are involved.
+- Use `oac-external-docs` directly when current third-party API/framework/SDK behavior is the primary risk. Use `oac-context-router` first when project conventions, internal coverage, or MVI context may affect how that external API should be used.
+- Use `oac-complex-coder` for multi-file, dependency-ordered, architectural, high-uncertainty, or planned-verification work.
+- Use focused verification for simple edits and `oac-verify-review` for complex work, behavior/API/test/security changes, or skipped/failed verification.
+
 ## Operator Rules
 
 - Отвечай на русском, код и коммиты — на английском.
