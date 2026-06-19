@@ -61,6 +61,7 @@ description: "Heavyweight OAC OpenCoder-inspired Codex workflow for complex codi
   - `references/task-schema.md` when creating `.tmp/tasks/**` task files.
   - `references/delegation-policy.md` before invoking runtime role templates.
   - `references/batch-execution.md` before grouped or parallel execution.
+  - `references/role-output-contracts.md` before relying on role result, batch report, missing-information, test, or review output shapes.
   - `references/subagents/*.md` before using the matching role template.
 </references>
 
@@ -159,51 +160,21 @@ description: "Heavyweight OAC OpenCoder-inspired Codex workflow for complex codi
     </direct_complex>
 
     <session_tracked>
-      For multi-batch work, create `.tmp/tasks/{feature}/task.json` and `subtask_NN.json` files. Use this schema:
+      For multi-batch work, create `.tmp/tasks/{feature}/task.json` and `subtask_NN.json` files.
       Read `references/task-schema.md` and `references/subagents/task-manager.md` before creating task files.
-
-      ```json
-      {
-        "id": "feature-slug",
-        "name": "Feature Name",
-        "status": "active",
-        "objective": "One-line objective",
-        "context_files": ["standards/context paths only"],
-        "reference_files": ["source/test/config paths only"],
-        "exit_criteria": ["observable criteria"],
-        "subtask_count": 0,
-        "completed_count": 0,
-        "created_at": "ISO timestamp"
-      }
-      ```
-
-      ```json
-      {
-        "id": "feature-slug-01",
-        "seq": "01",
-        "title": "Atomic subtask title",
-        "status": "pending",
-        "depends_on": [],
-        "parallel": false,
-        "suggested_agent": "main-codex|subagent|oac-verify-review",
-        "context_files": ["standards/context paths only"],
-        "reference_files": ["source/test/config paths only"],
-        "acceptance_criteria": ["criterion"],
-        "deliverables": ["file or behavior"]
-      }
-      ```
 
       Rules:
       - `context_files` are standards and durable guidance only.
       - `reference_files` are source material only.
-      - Use line-scoped objects for large context files when helpful: `{"path":"...", "lines":"10-40", "reason":"..."}`.
+      - Use the line-scoped object format from `references/task-schema.md` for large context or reference files when helpful.
       - Mark `parallel: true` only when there are no dependencies and no shared write targets.
+      - Keep task field semantics and enhanced fields centralized in `references/task-schema.md`; do not duplicate a competing schema here.
     </session_tracked>
   </stage>
 
   <stage id="5" name="BatchExecution">
     Execute in dependency order.
-    Read `references/batch-execution.md` before grouped execution and `references/delegation-policy.md` before runtime delegation.
+    Read `references/batch-execution.md` before grouped execution, `references/delegation-policy.md` before runtime delegation, and `references/role-output-contracts.md` before producing role or batch reports.
 
     <step id="5.1" name="BuildDependencyGraph">
       Identify dependency-free subtasks, downstream subtasks, shared files, and verification checkpoints.

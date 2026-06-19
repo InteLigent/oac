@@ -5,16 +5,26 @@ tasks.
 
 Use during Enhanced Task Breakdown.
 
-Delegate detailed implementation planning to
-`../../../oac-complex-coder/references/subagents/task-manager.md` when the same
-schema is sufficient. Add multi-stage fields only when supplied by planning:
+Delegate detailed implementation planning to the complex-coder references when
+the same schema is sufficient:
+
+- `../../../oac-complex-coder/references/task-schema.md`
+- `../../../oac-complex-coder/references/batch-execution.md`
+- `../../../oac-complex-coder/references/subagents/task-manager.md`
+
+This file adds only multi-stage-specific constraints. Add these fields only
+when supplied by planning outputs or explicit source evidence:
 
 - `bounded_context`
 - `module`
 - `vertical_slice`
 - `contracts`
+- `design_components`
 - `related_adrs`
+- `rice_score`
+- `wsjf_score`
 - `release_slice`
+- `risk_notes`
 
 Gate:
 
@@ -22,3 +32,5 @@ Gate:
 - dependencies are acyclic
 - parallel batches have disjoint write targets
 - every task maps to a slice or contract when applicable
+- no implementation loop is duplicated here; Stage 6 hands concrete batches to
+  `oac-complex-coder`

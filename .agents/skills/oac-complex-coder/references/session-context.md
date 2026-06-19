@@ -42,6 +42,10 @@ Status: in_progress
 
 - `Context Files` are durable guidance and standards only.
 - `Reference Files` are source material only.
+- Entries may use line-scoped objects from `task-schema.md` when only a section
+  of a large file is relevant.
 - Do not paste large source files into the session context.
 - Do not persist external docs into durable project context.
 - Leave `.tmp` artifacts temporary and mention them in the final report.
+- Session context is a handoff aid, not a replacement for reading the current
+  source files before editing.

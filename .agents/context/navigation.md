@@ -42,7 +42,7 @@ Do not assume planned categories exist. Verify paths before recommending them.
 | OAC OpenCoder-style complex coding | `.agents/skills/oac-complex-coder/SKILL.md` | `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/agent/core/opencoder.md` |
 | OAC StageOrchestrator-style delivery | `.agents/skills/oac-multi-stage-coder/SKILL.md` | `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/agent/subagents/core/stage-orchestrator.md` |
 | OAC project orchestration workflow | `.agents/skills/oac-multi-stage-coder/SKILL.md` | `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/skill/project-orchestration/SKILL.md` |
-| OpenCoder runtime role templates | `.agents/skills/oac-complex-coder/references/delegation-policy.md` | `.agents/skills/oac-complex-coder/references/subagents/task-manager.md` |
+| OpenCoder runtime role templates | `.agents/skills/oac-complex-coder/references/delegation-policy.md` | `.agents/skills/oac-complex-coder/references/task-schema.md`, `.agents/skills/oac-complex-coder/references/batch-execution.md`, `.agents/skills/oac-complex-coder/references/role-output-contracts.md` |
 | Multi-stage planning templates | `.agents/skills/oac-multi-stage-coder/references/planning-agents.md` | `.agents/skills/oac-multi-stage-coder/references/subagents/architecture-analyzer.md` |
 | OAC ContextScout behavior | `.agents/context/project/README.md` | `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/agent/subagents/core/contextscout.md` |
 | OAC ExternalScout behavior | `.agents/skills/oac-external-docs/SKILL.md` | `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/agent/subagents/core/externalscout.md` |

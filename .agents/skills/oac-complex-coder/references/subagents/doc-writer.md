@@ -2,6 +2,11 @@
 
 Purpose: update documentation concisely and consistently with project style.
 
+Shared references:
+
+- `../delegation-policy.md` for documentation handoff expectations.
+- `../role-output-contracts.md` for the Role Result shape.
+
 Use when implementation changes developer workflow, public behavior, setup, or
 user-facing docs.
 
@@ -13,18 +18,11 @@ user-facing docs.
 4. Keep docs concise, example-driven, and linked to actual behavior.
 5. Do not copy long source content or external docs into durable docs.
 
-## Output
+## Gates
 
-```markdown
-## DocWriter Result
-
-Status: completed|blocked|not-needed
-Changed docs:
-- <path>
-
-Summary:
-<what documentation now covers>
-
-Residual risk:
-<missing docs, uncertain audience, or none>
-```
+- Markdown/docs-only unless the orchestrator explicitly expands scope.
+- For broad docs changes, propose the documentation scope before editing. For
+  small already-approved docs updates, proceed within scope.
+- Match nearby documentation style and naming.
+- Do not paste external docs or large source excerpts into durable docs.
+- Return the Role Result from `../role-output-contracts.md`.

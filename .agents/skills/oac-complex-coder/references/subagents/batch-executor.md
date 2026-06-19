@@ -3,6 +3,13 @@
 Purpose: coordinate dependency-safe implementation batches and optional
 parallel workers.
 
+Shared references:
+
+- `../batch-execution.md` is the authoritative batch policy.
+- `../task-schema.md` defines task status and dependency fields.
+- `../delegation-policy.md` defines when runtime workers are justified.
+- `../role-output-contracts.md` defines the Batch Report shape.
+
 Use when:
 
 - multiple independent subtasks can run together
@@ -14,31 +21,21 @@ dependencies.
 
 ## Workflow
 
-1. Load batch task definitions.
-2. Validate no interdependencies inside the batch.
-3. Verify no shared deliverables or shared write targets.
-4. Choose sequential or parallel execution.
-5. Delegate each task through `coder-agent.md` or execute inline.
-6. Wait for every task in the batch to finish.
-7. Verify deliverables and focused validation.
-8. Report completed, failed, and blocked tasks.
+1. Load batch task definitions or the inline batch plan.
+2. Apply the parallel safety check from `../batch-execution.md`.
+3. Choose `main-sequential`, `worker-parallel`, or `batch-executor`.
+4. Delegate each task through `coder-agent.md` only when delegation is justified;
+   otherwise execute inline.
+5. Wait for every task in the batch to finish or fail.
+6. Verify deliverables and focused validation.
+7. Stop downstream work on partial failure unless the failed task is explicitly
+   non-blocking.
+8. Return the Batch Report from `../role-output-contracts.md`.
 
-## Output
+## Gates
 
-```markdown
-## Batch Report
-
-Feature: <slug>
-Batch: <number>
-Mode: sequential|parallel
-Status: completed|partial-failure|blocked
-
-Tasks:
-- <id> - completed|failed|blocked - <summary>
-
-Validation:
-- <command/check> - pass|fail|not-run
-
-Next:
-<next batch or blocker>
-```
+- Never run parallel writes against the same files, generated artifacts,
+  migrations, lockfiles, or global config.
+- Never proceed to a downstream dependency when an upstream task failed.
+- Do not use OpenCode `task()` calls or task-cli/router.sh as Codex runtime
+  assumptions.

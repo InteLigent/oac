@@ -177,24 +177,7 @@ description: "Heavyweight OAC StageOrchestrator-inspired Codex workflow for full
   <stage id="4" name="EnhancedTaskBreakdown">
     Goal: turn prioritized slices into atomic tasks and dependency-safe batches.
 
-    Use `references/subagents/task-manager.md` as the role template when delegation helps. Otherwise produce the same structure in the main agent.
-
-    Optional task schema:
-
-    ```json
-    {
-      "id": "feature-slug",
-      "name": "Feature Name",
-      "status": "active",
-      "objective": "One-line objective",
-      "context_files": ["standards/context paths only"],
-      "reference_files": ["source/test/config paths only"],
-      "exit_criteria": ["observable criteria"],
-      "subtask_count": 0,
-      "completed_count": 0,
-      "created_at": "ISO timestamp"
-    }
-    ```
+    Use `references/subagents/task-manager.md` as the multi-stage role template when delegation helps. It points to `oac-complex-coder/references/task-schema.md` for the canonical task schema and adds only stage-specific fields such as bounded context, vertical slice, contracts, ADRs, prioritization scores, release slice, and risk notes.
 
     Gate:
     - tasks have acceptance criteria
@@ -220,7 +203,7 @@ description: "Heavyweight OAC StageOrchestrator-inspired Codex workflow for full
 
   <stage id="6" name="ImplementationBatches">
     Goal: implement the work through `oac-complex-coder` without duplicating its implementation loop.
-    Read `references/subagents/batch-executor.md` before preparing implementation batch handoffs.
+    Read `references/subagents/batch-executor.md` before preparing implementation batch handoffs. That template points to `oac-complex-coder/references/batch-execution.md`, `delegation-policy.md`, and `role-output-contracts.md` for the detailed implementation-batch contracts.
 
     For each dependency-safe batch:
     1. Build a compact handoff:
