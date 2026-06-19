@@ -19,6 +19,7 @@ All OAC-derived local skills use the `oac-` prefix:
 - `oac-openagent-router`
 - `oac-context-router`
 - `oac-complex-coder`
+- `oac-multi-stage-coder`
 - `oac-external-docs`
 - `oac-verify-review`
 
@@ -28,7 +29,9 @@ All OAC-derived local skills use the `oac-` prefix:
 - `oac-context-router` selects minimum useful project context and stays read-only.
 - `oac-external-docs` checks current official third-party docs before API-sensitive implementation.
 - `oac-complex-coder` handles complex multi-file work with planning, incremental execution, optional subagents, and verification.
+- `oac-multi-stage-coder` handles feature/epic delivery with stage gates and uses `oac-complex-coder` as the implementation engine.
 - `oac-verify-review` validates changes and reports residual risk.
+- Heavyweight workflow dependencies live under each skill's `references/` tree, not as public skills or OpenCode registry clones.
 
 ## Minimum Context Discipline
 
@@ -37,7 +40,9 @@ All OAC-derived local skills use the `oac-` prefix:
 - Use `oac-context-router` by context risk, not file count. One-file changes still need MVI context when project conventions, architecture, domain rules, API contracts, tests, build, release, docs, auth, security, database, migrations, or unfamiliar modules are involved.
 - Use `oac-external-docs` directly when current third-party API/framework/SDK behavior is the primary risk. Use `oac-context-router` first when project conventions, internal coverage, or MVI context may affect how that external API should be used.
 - Use `oac-complex-coder` for multi-file, dependency-ordered, architectural, high-uncertainty, or planned-verification work.
+- Use `oac-multi-stage-coder` for feature/epic delivery that needs architecture decomposition, story mapping, prioritization, contracts-before-implementation, stage gates, parallel batches, integration validation, rollback, or learning capture.
 - Use focused verification for simple edits and `oac-verify-review` for complex work, behavior/API/test/security changes, or skipped/failed verification.
+- Use `oac-complex-coder/references/subagents/*` and `oac-multi-stage-coder/references/subagents/*` as internal runtime role templates only when delegation is justified.
 
 ## Operator Rules
 

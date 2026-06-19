@@ -17,9 +17,13 @@ Shared core context, when configured later, may fill only generic `core/` standa
 ## Structure
 
 ```text
-.agents/context/
-|-- navigation.md          # this manifest
-`-- project/README.md      # local OAC porting context and source anchors
+.agents/
+|-- context/
+|   |-- navigation.md      # this manifest
+|   `-- project/README.md  # local OAC porting context and source anchors
+`-- skills/
+    |-- oac-complex-coder/references/      # complex implementation schemas/templates
+    `-- oac-multi-stage-coder/references/  # stage delivery schemas/templates
 ```
 
 Planned-but-not-created context categories:
@@ -36,6 +40,10 @@ Do not assume planned categories exist. Verify paths before recommending them.
 | OAC method transfer, context routing, MVI | `.agents/context/project/README.md` | `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/context/navigation.md` |
 | OAC OpenAgent-style task routing | `.agents/skills/oac-openagent-router/SKILL.md` | `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/agent/core/openagent.md` |
 | OAC OpenCoder-style complex coding | `.agents/skills/oac-complex-coder/SKILL.md` | `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/agent/core/opencoder.md` |
+| OAC StageOrchestrator-style delivery | `.agents/skills/oac-multi-stage-coder/SKILL.md` | `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/agent/subagents/core/stage-orchestrator.md` |
+| OAC project orchestration workflow | `.agents/skills/oac-multi-stage-coder/SKILL.md` | `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/skill/project-orchestration/SKILL.md` |
+| OpenCoder runtime role templates | `.agents/skills/oac-complex-coder/references/delegation-policy.md` | `.agents/skills/oac-complex-coder/references/subagents/task-manager.md` |
+| Multi-stage planning templates | `.agents/skills/oac-multi-stage-coder/references/planning-agents.md` | `.agents/skills/oac-multi-stage-coder/references/subagents/architecture-analyzer.md` |
 | OAC ContextScout behavior | `.agents/context/project/README.md` | `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/agent/subagents/core/contextscout.md` |
 | OAC ExternalScout behavior | `.agents/skills/oac-external-docs/SKILL.md` | `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/agent/subagents/core/externalscout.md` |
 | Codex OAC router skill changes | `.agents/skills/oac-openagent-router/SKILL.md` | `.agents/skills/oac-context-router/SKILL.md` |
@@ -52,6 +60,8 @@ Do not assume planned categories exist. Verify paths before recommending them.
 
 **skills/** - Codex-native OAC workflow instructions. Use `.agents/skills/oac-openagent-router/SKILL.md` as the top-level route selector, then inspect focused `oac-*` skills only when that route applies.
 
+**skill references/** - Optional schemas, workflow references, and runtime role templates used by heavyweight `oac-*` skills. These are not standalone public skills.
+
 **oac-source/** - Source reference material in `/Users/vaceslav/Projects/opencode/OpenAgentsControl`. Treat it as behavior evidence for porting, not as target filesystem layout.
 
 **haft/** - Decision memory and rationale. Use only when the task asks for decision state, rationale, or governance context.
@@ -66,6 +76,9 @@ Do not assume planned categories exist. Verify paths before recommending them.
 - Use `context-then-complex-work` when context risk combines with multi-file, architectural, dependency-ordered, or high-uncertainty work.
 - Invoke `oac-openagent-router` for top-level OAC-style route selection.
 - Invoke `oac-complex-coder` for multi-file, dependency-ordered, or high-uncertainty implementation work.
+- Invoke `oac-multi-stage-coder` for feature/epic delivery with stage gates, planning-agent style decomposition, contracts-before-implementation, parallel batches, integration validation, rollback, or learning capture.
+- `oac-multi-stage-coder` uses `oac-complex-coder` as its implementation engine for concrete batches; it does not replace the complex implementation workflow.
+- Use heavyweight skill `references/` files progressively only when the selected route needs them.
 - Invoke `oac-external-docs` directly when current external API behavior is the primary risk.
 - Invoke `oac-context-router` before `oac-external-docs` when project conventions, internal coverage, or MVI context may affect how the external API should be used.
 - Invoke `oac-verify-review` before calling complex work complete.

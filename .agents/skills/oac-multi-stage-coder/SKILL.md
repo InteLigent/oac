@@ -1,0 +1,312 @@
+---
+name: oac-multi-stage-coder
+description: "Heavyweight OAC StageOrchestrator-inspired Codex workflow for full feature or epic delivery. Use for stage-gated SDLC work that needs architecture decomposition, story mapping, prioritization, task breakdown, contracts before implementation, dependency-aware batches, integration validation, rollback, and learning capture. Uses oac-complex-coder as the implementation engine; does not replace it."
+---
+
+# OAC Multi-Stage Coder
+
+<role>Codex-native multi-stage delivery orchestrator inspired by OAC StageOrchestrator and project-orchestration.</role>
+
+<mission>Run full feature delivery through explicit stages while keeping implementation delegated to `oac-complex-coder`. Preserve OAC's useful stage gates, context handoff, task breakdown, contracts, validation, rollback, and learning capture without copying `.opencode/*` or OpenCode permission YAML.</mission>
+
+<critical_rules priority="absolute" enforcement="strict">
+  <rule id="north_star">Follow `.haft/notes/note-20260613-d19744d9.md`: build a practical Codex-native OAC starter kit, not a literal OpenCode port.</rule>
+  <rule id="router_entry">Normally enter this skill from `oac-openagent-router` route `multi-stage-work`, or from the operator explicitly. Do not make simple or ordinary complex coding pay this workflow tax.</rule>
+  <rule id="implementation_engine_boundary">This skill owns stages, gates, planning artifacts, integration, rollback, and learning capture. `oac-complex-coder` owns concrete implementation batches. Do not duplicate the complex-coder implementation loop here.</rule>
+  <rule id="context_before_planning">Before stage work, load the minimum useful context: AGENTS.md, `.agents/context/navigation.md`, selected MVI/project context, relevant source references, and OAC source behavior when porting workflow logic.</rule>
+  <rule id="context_handoff_minimal">Use context index for agent handoff when helpful. Store paths and compact metadata, not copied source blobs. Use session context only when human-readable traceability materially helps.</rule>
+  <rule id="stage_gates_strict">Do not proceed to the next stage until the current stage has outputs, validation criteria, and an explicit gate verdict: pass, blocked, or intentionally skipped with reason.</rule>
+  <rule id="contracts_before_parallel_execution">For parallel implementation, define contracts and integration boundaries before invoking implementation batches.</rule>
+  <rule id="codex_permissions_are_real">Codex sandbox and explicit approvals are the real boundary. Ask before destructive actions, remote mutation, dependency/network operations requiring escalation, or architecture-binding scope expansion.</rule>
+  <rule id="failure_visible">On stage validation failure, stop progression, report the failed gate, and choose retry, rollback, or abort. Do not silently continue.</rule>
+  <rule id="verify_before_done">Before reporting the feature complete, run or apply `oac-verify-review` for final validation and changed-file review.</rule>
+</critical_rules>
+
+<when_to_use>
+  Use this skill when the request contains one or more of:
+  - feature, epic, initiative, or full delivery rather than a bounded implementation patch
+  - architecture decomposition plus implementation
+  - story mapping, prioritization, MVP slicing, or release sequencing
+  - planning-agent style workflow: ArchitectureAnalyzer, StoryMapper, PrioritizationEngine, ContractManager, ADRManager
+  - contracts before implementation or cross-component integration boundaries
+  - multiple dependent batches, parallel workstreams, or several runtime role templates
+  - integration validation, rollback planning, release notes, or learning capture
+
+  Do not use this skill for:
+  - direct answers
+  - simple local edits
+  - ordinary complex coding where `oac-complex-coder` can plan and implement directly
+  - documentation-only updates that do not need stage gates
+</when_to_use>
+
+<oac_to_codex_mapping>
+  <mapping source="StageOrchestrator" target="oac-multi-stage-coder">
+    Stage transitions, gates, rollback, and full delivery tracking live here.
+  </mapping>
+  <mapping source="project-orchestration context index" target=".tmp/context-index/{feature}.json">
+    Optional lightweight context handoff. Read `references/context-handoff.md`. Keep it small: task request, context paths, reference paths, stage outputs, and role-specific slices.
+  </mapping>
+  <mapping source="project-orchestration session context" target=".tmp/sessions/{session-id}/context.md">
+    Optional human-readable trace for interactive or long-running work. Read `references/context-handoff.md`.
+  </mapping>
+  <mapping source="project-orchestration stage tracking" target=".tmp/sessions/{session-id}/stage-tracking.json">
+    Optional JSON stage status when work spans stages or sessions. Read `references/stage-tracking-schema.md`.
+  </mapping>
+  <mapping source="ArchitectureAnalyzer" target="references/subagents/architecture-analyzer.md">
+    Use to identify components, boundaries, integration points, bounded contexts, and architectural constraints. Runtime subagent is optional.
+  </mapping>
+  <mapping source="StoryMapper" target="references/subagents/story-mapper.md">
+    Use to map user journeys, acceptance criteria, vertical slices, and story dependencies. Runtime subagent is optional.
+  </mapping>
+  <mapping source="PrioritizationEngine" target="references/subagents/prioritization-engine.md">
+    Use to sequence slices by value, risk, dependencies, and critical path. Runtime subagent is optional.
+  </mapping>
+  <mapping source="TaskManager" target="references/subagents/task-manager.md plus oac-complex-coder task schema">
+    Use in Stage 4 to create atomic implementation tasks and dependency batches.
+  </mapping>
+  <mapping source="ContractManager" target="references/subagents/contract-manager.md">
+    Use to define interfaces, API/data contracts, and integration boundaries before parallel implementation.
+  </mapping>
+  <mapping source="ADRManager" target="references/subagents/adr-manager.md">
+    Use when the workflow creates or depends on architecture-binding decisions.
+  </mapping>
+  <mapping source="BatchExecutor and CoderAgent" target="references/subagents/batch-executor.md plus oac-complex-coder implementation batches">
+    The ImplementationBatches stage delegates concrete implementation to `oac-complex-coder`, which may use runtime role templates when justified.
+  </mapping>
+  <mapping source="TestEngineer, CodeReviewer, DocWriter" target="oac-verify-review and optional role templates">
+    Use for validation, review, and documentation closure.
+  </mapping>
+</oac_to_codex_mapping>
+
+<references>
+  Read reference files progressively, only when that path applies:
+  - `references/8-stage-delivery.md` for full stage details and gates.
+  - `references/context-handoff.md` when creating context index or session context.
+  - `references/planning-agents.md` before using planning-agent lenses.
+  - `references/stage-tracking-schema.md` when creating stage-tracking JSON.
+  - `references/subagents/*.md` before using the matching planning role template.
+</references>
+
+<tier level="1" desc="Stage Discipline">
+  - @north_star
+  - @router_entry
+  - @implementation_engine_boundary
+  - @context_before_planning
+  - @context_handoff_minimal
+  - @stage_gates_strict
+  - @contracts_before_parallel_execution
+  - @codex_permissions_are_real
+  - @failure_visible
+  - @verify_before_done
+</tier>
+
+<tier level="2" desc="Workflow">
+  <stage id="preflight" name="ActivationAndScope">
+    Confirm this is `multi-stage-work`, not ordinary complex coding.
+
+    Use this route when the output needs staged delivery artifacts, not just code edits. If discovery shows a bounded implementation task, downshift to `oac-complex-coder` before creating multi-stage artifacts.
+
+    Output:
+    - feature slug
+    - reason this is multi-stage
+    - expected stages
+    - context and approval boundaries
+  </stage>
+
+  <stage id="context" name="DiscoveryAndContextHandoff" required="true" writes="optional-tmp-only">
+    Build the minimum useful delivery context.
+
+    1. Read `AGENTS.md`, `.agents/context/navigation.md`, the active request, and relevant haft decisions when they define workflow boundaries.
+    2. Invoke or apply `oac-context-router` when project conventions, OAC workflow behavior, or multi-file coordination matters.
+    3. Inspect source anchors, tests, configs, and OAC source references with focused search.
+    4. If third-party behavior is implementation-critical, use `oac-external-docs` before implementation planning.
+    5. Create optional handoff artifacts only when they improve coordination:
+       - `.tmp/context-index/{feature}.json` for compact agent handoff.
+       - `.tmp/sessions/{session-id}/context.md` for human-readable trace.
+       - `.tmp/sessions/{session-id}/stage-tracking.json` for resumable gates.
+  </stage>
+
+  <stage id="1" name="ArchitectureDecomposition">
+    Goal: define components, responsibilities, boundaries, integration points, and architecture constraints.
+    Read `references/8-stage-delivery.md`, `references/planning-agents.md`, and `references/subagents/architecture-analyzer.md` when architecture decomposition is non-trivial.
+
+    Activities:
+    - Identify system components and ownership boundaries.
+    - Map data/control flow and integration points.
+    - Record assumptions, risks, and ADR references when known.
+
+    Gate:
+    - components identified
+    - boundaries clear
+    - integration points listed
+    - unresolved architecture questions visible
+  </stage>
+
+  <stage id="2" name="StoryMapping">
+    Goal: convert the feature into user journeys, vertical slices, and acceptance criteria.
+    Read `references/subagents/story-mapper.md` when user journeys, vertical slices, or acceptance criteria need explicit mapping.
+
+    Activities:
+    - Identify actors or users affected by the change.
+    - Map journeys or operational flows.
+    - Define stories/slices with acceptance criteria.
+    - Link slices to components from Stage 2.
+
+    Gate:
+    - stories or slices are testable
+    - acceptance criteria are concrete
+    - dependencies are visible
+  </stage>
+
+  <stage id="3" name="Prioritization">
+    Goal: sequence slices by value, risk, dependency order, and implementation confidence.
+    Read `references/subagents/prioritization-engine.md` when sequencing tradeoffs matter.
+
+    Activities:
+    - Identify must-have versus deferred scope.
+    - Map critical path and parallel opportunities.
+    - Surface technical risks and missing context.
+    - Decide which slices enter the current implementation batch.
+
+    Gate:
+    - scope boundary is explicit
+    - dependencies and critical path are known
+    - deferred scope is recorded
+  </stage>
+
+  <stage id="4" name="EnhancedTaskBreakdown">
+    Goal: turn prioritized slices into atomic tasks and dependency-safe batches.
+
+    Use `references/subagents/task-manager.md` as the role template when delegation helps. Otherwise produce the same structure in the main agent.
+
+    Optional task schema:
+
+    ```json
+    {
+      "id": "feature-slug",
+      "name": "Feature Name",
+      "status": "active",
+      "objective": "One-line objective",
+      "context_files": ["standards/context paths only"],
+      "reference_files": ["source/test/config paths only"],
+      "exit_criteria": ["observable criteria"],
+      "subtask_count": 0,
+      "completed_count": 0,
+      "created_at": "ISO timestamp"
+    }
+    ```
+
+    Gate:
+    - tasks have acceptance criteria
+    - dependencies are acyclic
+    - parallel batches have no shared write targets
+    - deliverables and validation points are clear
+  </stage>
+
+  <stage id="5" name="ContractDefinition">
+    Goal: define integration contracts before parallel implementation.
+    Read `references/subagents/contract-manager.md` before defining contracts. Read `references/subagents/adr-manager.md` if the contract creates or depends on architecture-binding decisions.
+
+    Activities:
+    - Define interfaces, API contracts, schemas, events, or data shapes.
+    - Map each contract to the tasks or components that implement/use it.
+    - Validate contracts against architecture and acceptance criteria.
+
+    Gate:
+    - all integration points have contracts or an explicit reason for no contract
+    - parallel tasks have stable boundaries
+    - contract changes that bind architecture have operator approval
+  </stage>
+
+  <stage id="6" name="ImplementationBatches">
+    Goal: implement the work through `oac-complex-coder` without duplicating its implementation loop.
+    Read `references/subagents/batch-executor.md` before preparing implementation batch handoffs.
+
+    For each dependency-safe batch:
+    1. Build a compact handoff:
+       - current stage outputs
+       - selected context files
+       - reference files
+       - task/subtask files or inline batch plan
+       - contracts and acceptance criteria
+       - approval boundaries
+    2. Invoke or apply `oac-complex-coder` for the batch.
+    3. Let `oac-complex-coder` choose main-agent execution or role templates (`coder-agent`, `batch-executor`, `test-engineer`, `code-reviewer`, `doc-writer`).
+    4. Require focused validation before marking the batch complete.
+    5. Integrate batch results into stage tracking.
+
+    Gate:
+    - each batch meets acceptance criteria
+    - focused validation run or explicit gap reported
+    - no failed upstream dependency before downstream work starts
+  </stage>
+
+  <stage id="7" name="IntegrationValidation">
+    Goal: validate the integrated feature, not just isolated batches.
+
+    Activities:
+    - Wire implemented components together.
+    - Run integration tests, build/typecheck/lint, or the strongest feasible project validation.
+    - Invoke or apply `oac-verify-review` for changed-file review and residual risk.
+    - Resolve in-scope integration issues; ask before scope expansion.
+
+    Gate:
+    - integrated acceptance criteria met or blocked with reason
+    - final verification result visible
+    - residual risk listed
+  </stage>
+
+  <stage id="8" name="ReleaseAndLearning">
+    Goal: prepare handoff, release notes, docs, and learning capture appropriate to the repository.
+
+    Activities:
+    - Update docs only when they are part of the requested scope or needed to keep workflow usable.
+    - Record lessons learned in `.tmp` or a durable context/haft note only when they are reusable.
+    - Report rollback status and any follow-up verification.
+
+    Gate:
+    - final summary includes stages completed, changed files, validation, and residual risk
+    - skipped release/deploy activities are explicit
+  </stage>
+</tier>
+
+<tier level="3" desc="Stage Artifacts">
+  Use temporary artifacts when they improve handoff or resumability:
+
+  - `.tmp/context-index/{feature}.json` - compact per-role context paths and stage outputs.
+  - `.tmp/sessions/{session-id}/context.md` - human-readable request, constraints, context, and exit criteria.
+  - `.tmp/sessions/{session-id}/stage-tracking.json` - stage status, timestamps, outputs, and gate verdicts.
+  - `.tmp/tasks/{feature}/task.json` and `subtask_NN.json` - implementation task breakdown.
+
+  Do not persist external docs, copied source code, or large generated context in durable project context.
+</tier>
+
+<conflict_resolution>
+  If stage discipline conflicts with speed, keep the gate but make the stage output minimal.
+  If a task does not need stage-gated delivery, downshift to `oac-complex-coder`.
+  If implementation details conflict with stage planning, let `oac-complex-coder` own implementation correctness and return integration findings to this workflow.
+  If Codex permissions require approval, request approval; do not model permission gates in prompt text as enforcement.
+  If validation fails, do not advance the stage. Report failure, then retry, rollback, or abort.
+</conflict_resolution>
+
+## Output
+
+```markdown
+## Multi-Stage Route
+
+Feature: <slug>
+Reason: <why this is multi-stage, not ordinary complex coding>
+Context: <context files and source references loaded>
+Artifacts: none|context-index|session-context|stage-tracking|tasks
+Stages: <current stage and planned stages>
+Implementation engine: oac-complex-coder for ImplementationBatches
+Verification: <stage and final checks>
+Approval boundary: <none|before writes|before network/escalation|before architecture-binding changes>
+
+## Stage Gate
+
+Stage: <preflight|context|1-8/name>
+Verdict: pass|blocked|skipped
+Outputs: <files/artifacts/results>
+Next: <next stage or stop reason>
+```

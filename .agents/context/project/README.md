@@ -21,12 +21,14 @@ Valid until: 2026-09-12
 - ContextScout behavior: `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/agent/subagents/core/contextscout.md`
 - ExternalScout behavior: `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/agent/subagents/core/externalscout.md`
 - TestEngineer behavior: `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/agent/subagents/code/test-engineer.md`
+- StageOrchestrator behavior: `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/agent/subagents/core/stage-orchestrator.md`
+- Multi-stage workflow: `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/context/core/workflows/multi-stage-orchestration.md`
+- Project orchestration skill: `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/skill/project-orchestration/SKILL.md`
 - OAC orientation: `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/context/openagents-repo/quick-start.md`
 - Agent model: `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/context/openagents-repo/core-concepts/agents.md`
 - Skill creation: `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/context/openagents-repo/guides/adding-skill-basics.md`
 - Registry model: `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/context/openagents-repo/core-concepts/registry.md`
 - Eval model: `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/context/openagents-repo/core-concepts/evals.md`
-- Project orchestration skill: `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/skill/project-orchestration/SKILL.md`
 - Eval docs: `/Users/vaceslav/Projects/opencode/OpenAgentsControl/evals/README.md`
 
 ## Translation Rules
@@ -37,7 +39,9 @@ Valid until: 2026-09-12
 - Keep `oac-context-router` read-only; it selects minimum useful project context.
 - Keep `oac-external-docs` temporary/cacheable; do not copy external docs into durable project context.
 - Keep `oac-complex-coder` as the heavyweight path for complex work, not the default for simple edits.
+- Keep `oac-multi-stage-coder` as the heavyweight path for stage-gated feature/epic delivery. It uses `oac-complex-coder` as its implementation engine for concrete batches.
 - Keep `oac-verify-review` responsible for final validation and residual risk reporting.
+- Keep heavyweight workflow dependencies under each skill's `references/` tree as optional runtime role templates and schemas, not mandatory public skills or OpenCode registry clones.
 - Preserve human approval for large refactors, remote pushes, and architecture binding decisions.
 - Use haft for durable reasoning; do not replace DecisionRecords with router notes.
 - Treat OAC docs as source references. Check the live OAC path before relying on them.

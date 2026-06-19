@@ -1,6 +1,6 @@
 interface:
   display_name: "OAC OpenAgent Router"
-  short_description: "Route Codex work by context risk"
-  default_prompt: "Use $oac-openagent-router to choose the lightest safe OAC workflow for this coding request."
+  short_description: "Route Codex work by context and delivery risk"
+  default_prompt: "Use $oac-openagent-router to choose the lightest safe OAC workflow: direct/simple, context-routed, external-docs preflight, complex coding, multi-stage delivery, or verification."
 policy:
   allow_implicit_invocation: true

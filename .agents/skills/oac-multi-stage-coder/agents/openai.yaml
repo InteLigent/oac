@@ -1,0 +1,6 @@
+interface:
+  display_name: "OAC Multi-Stage Coder"
+  short_description: "Run OAC-style 8-stage feature delivery"
+  default_prompt: "Use $oac-multi-stage-coder to run the OAC-style stage-gated delivery workflow for this feature or epic. Use $oac-complex-coder as the implementation engine for concrete batches."
+policy:
+  allow_implicit_invocation: true

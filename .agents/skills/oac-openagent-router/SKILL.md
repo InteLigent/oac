@@ -1,6 +1,6 @@
 ---
 name: oac-openagent-router
-description: Top-level OAC-inspired Codex task router. Use when deciding whether a request should be answered directly, handled by native Codex simple editing with minimum local context, routed through oac-context-router because context risk is high, run oac-external-docs as an external API preflight, escalate to oac-complex-coder, or finish with oac-verify-review. This skill classifies and dispatches only; it must not become the implementation protocol.
+description: Top-level OAC-inspired Codex task router. Use when deciding whether a request should be answered directly, handled by native Codex simple editing with minimum local context, routed through oac-context-router because context risk is high, run oac-external-docs as an external API preflight, escalate to oac-complex-coder, escalate to oac-multi-stage-coder, or finish with oac-verify-review. This skill classifies and dispatches only; it must not become the implementation protocol.
 ---
 
 # OAC OpenAgent Router
@@ -37,6 +37,9 @@ description: Top-level OAC-inspired Codex task router. Use when deciding whether
   <rule id="complex_boundary">
     If the task is multi-file, high-uncertainty, architectural, dependency-ordered, or requires planned verification, route to `oac-complex-coder`.
   </rule>
+  <rule id="multi_stage_boundary">
+    If the task is feature/epic delivery with architecture decomposition, story mapping, prioritization, contracts, stage gates, parallel execution, integration validation, rollback, or learning capture, route to `oac-multi-stage-coder`. It may use `oac-complex-coder` as its implementation engine.
+  </rule>
   <rule id="verify_boundary">
     Route to `oac-verify-review` after complex work, behavior/API/test/security changes, failed or skipped verification, or explicit review/verify requests.
   </rule>
@@ -55,6 +58,7 @@ description: Top-level OAC-inspired Codex task router. Use when deciding whether
   - @external_docs_boundary: current external APIs need live docs
   - @context_boundary: project conventions need minimum useful context
   - @complex_boundary: complex coding goes to `oac-complex-coder`
+  - @multi_stage_boundary: full delivery orchestration goes to `oac-multi-stage-coder`
   - @verify_boundary: complex/risky work gets final verification
   - @do_not_clone_openagent_ceremony: keep router compact and Codex-native
 </tier>
@@ -74,6 +78,9 @@ description: Top-level OAC-inspired Codex task router. Use when deciding whether
   <step id="4" name="AssessImplementationSize">
     Decide whether native simple editing is enough or whether dependency ordering, multi-component planning, high uncertainty, or planned verification requires `oac-complex-coder`.
   </step>
+  <step id="5" name="AssessDeliveryScope">
+    Decide whether the task is implementation-only or full delivery orchestration. Use `oac-multi-stage-coder` only when stage gates, planning-agent style decomposition, contracts-before-implementation, multi-batch coordination, integration validation, or rollback/learning capture are part of the request.
+  </step>
 </tier>
 
 <tier level="3" desc="Route Table">
@@ -91,6 +98,9 @@ description: Top-level OAC-inspired Codex task router. Use when deciding whether
   </route>
   <route id="context-then-complex-work" trigger="multi-file feature, architecture change, unclear dependency order, high uncertainty, or planned verification needed">
     Invoke `oac-context-router` when project conventions matter, then invoke `oac-complex-coder`. It owns planning, dependency ordering, optional subagents, implementation loop, and handoff to verification.
+  </route>
+  <route id="multi-stage-work" trigger="feature/epic/initiative delivery, explicit stage gates, planning agents, contracts before implementation, parallel batches, integration validation, rollback, or learning capture">
+    Invoke `oac-context-router` when project conventions matter, then invoke `oac-multi-stage-coder`. It owns the 8-stage SDLC workflow and uses `oac-complex-coder` for implementation batches instead of replacing it.
   </route>
   <route id="verify-review" trigger="complex work completed, behavior/API/test/security changes, failed or skipped verification, or user asks to verify/review">
     Invoke `oac-verify-review` for tests/lint/typecheck/review summary/residual risk.
@@ -113,6 +123,7 @@ description: Top-level OAC-inspired Codex task router. Use when deciding whether
   If external docs are required and network/tool access is unavailable, stop and report the missing docs boundary before implementation.
   If route is uncertain between simple-local-edit and context-then-simple-edit, use the cheap probe; if still unclear, route to `oac-context-router`.
   If the route is uncertain between context-then-simple-edit and context-then-complex-work, choose complex work only when extra planning/verification cost is justified by implementation complexity.
+  If the route is uncertain between `oac-complex-coder` and `oac-multi-stage-coder`, choose `oac-complex-coder` unless the request explicitly needs stage-gated feature delivery or multi-stage planning artifacts.
 </conflict_resolution>
 
 ## Output
@@ -120,11 +131,11 @@ description: Top-level OAC-inspired Codex task router. Use when deciding whether
 ```markdown
 ## OAC Route
 
-Route: direct-answer|simple-local-edit|context-then-simple-edit|external-docs-preflight|context-then-complex-work|verify-review
+Route: direct-answer|simple-local-edit|context-then-simple-edit|external-docs-preflight|context-then-complex-work|multi-stage-work|verify-review
 Reason: one sentence
 Context risk: low|medium|high - why
 Minimum context: target file|nearby pattern|tests/callers|MVI context|external docs
-Next skill(s): none|oac-context-router|oac-external-docs|oac-complex-coder|oac-verify-review
+Next skill(s): none|oac-context-router|oac-external-docs|oac-complex-coder|oac-multi-stage-coder|oac-verify-review
 Verification: none|focused|required-final-review
 Approval boundary: none|before writes|before network/escalation|before major refactor
 ```
