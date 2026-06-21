@@ -4,6 +4,17 @@ Use this reference when a request needs full stage-gated feature or epic
 delivery. Keep stages as light as the task allows, but do not skip gates
 silently.
 
+## Activation Boundary
+
+Use Stage 1-5 for delivery-scope complexity, not for every complex coding task.
+The extra planning is justified when the request needs architecture boundaries,
+story/slice shaping, prioritization, contracts, dependency-safe batches,
+integration validation, rollback, or release learning before implementation.
+
+If the target behavior, affected area, and validation path are already clear,
+use `oac-complex-coder` directly. Stage 6 in this workflow delegates concrete
+implementation batches to `oac-complex-coder`; it does not replace that skill.
+
 ## Stages
 
 1. Architecture Decomposition

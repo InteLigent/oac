@@ -12,11 +12,13 @@ description: "Heavyweight OAC StageOrchestrator-inspired Codex workflow for full
 <critical_rules priority="absolute" enforcement="strict">
   <rule id="north_star">Follow `.haft/notes/note-20260613-d19744d9.md`: build a practical Codex-native OAC starter kit, not a literal OpenCode port.</rule>
   <rule id="router_entry">Normally enter this skill from `oac-openagent-router` route `multi-stage-work`, or from the operator explicitly. Do not make simple or ordinary complex coding pay this workflow tax.</rule>
+  <rule id="delivery_scope_only">Use Stage 1-5 only for delivery-scope complexity: the work needs architecture decomposition, story/slice shaping, prioritization, contracts, dependency-safe batches, integration validation, rollback, or learning capture before implementation. If discovery shows bounded implementation, downshift to `oac-complex-coder`.</rule>
   <rule id="implementation_engine_boundary">This skill owns stages, gates, planning artifacts, integration, rollback, and learning capture. `oac-complex-coder` owns concrete implementation batches. Do not duplicate the complex-coder implementation loop here.</rule>
   <rule id="context_before_planning">Before stage work, load the minimum useful context: AGENTS.md, `.agents/context/navigation.md`, selected MVI/project context, relevant source references, and OAC source behavior when porting workflow logic.</rule>
   <rule id="context_handoff_minimal">Use context index for agent handoff when helpful. Store paths and compact metadata, not copied source blobs. Use session context only when human-readable traceability materially helps.</rule>
   <rule id="stage_gates_strict">Do not proceed to the next stage until the current stage has outputs, validation criteria, and an explicit gate verdict: pass, blocked, or intentionally skipped with reason.</rule>
   <rule id="contracts_before_parallel_execution">For parallel implementation, define contracts and integration boundaries before invoking implementation batches.</rule>
+  <rule id="architecture_decisions_via_haft">Use the architecture decision gate to detect architecture-binding choices. Do not create autonomous ADRs or binding decisions here; use `h-reason` for exploration and manual `$h-decide` for binding decisions.</rule>
   <rule id="codex_permissions_are_real">Codex sandbox and explicit approvals are the real boundary. Ask before destructive actions, remote mutation, dependency/network operations requiring escalation, or architecture-binding scope expansion.</rule>
   <rule id="failure_visible">On stage validation failure, stop progression, report the failed gate, and choose retry, rollback, or abort. Do not silently continue.</rule>
   <rule id="verify_before_done">Before reporting the feature complete, run or apply `oac-verify-review` for final validation and changed-file review.</rule>
@@ -24,10 +26,10 @@ description: "Heavyweight OAC StageOrchestrator-inspired Codex workflow for full
 
 <when_to_use>
   Use this skill when the request contains one or more of:
-  - feature, epic, initiative, or full delivery rather than a bounded implementation patch
+  - delivery-scope feature, epic, initiative, or full delivery rather than bounded implementation
   - architecture decomposition plus implementation
-  - story mapping, prioritization, MVP slicing, or release sequencing
-  - planning-agent style workflow: ArchitectureAnalyzer, StoryMapper, PrioritizationEngine, ContractManager, ADRManager
+  - story mapping, prioritization, MVP/current-scope slicing, or release sequencing
+  - planning-agent style workflow: ArchitectureAnalyzer, StoryMapper, PrioritizationEngine, ContractManager, plus architecture decision gating
   - contracts before implementation or cross-component integration boundaries
   - multiple dependent batches, parallel workstreams, or several runtime role templates
   - integration validation, rollback planning, release notes, or learning capture
@@ -36,6 +38,7 @@ description: "Heavyweight OAC StageOrchestrator-inspired Codex workflow for full
   - direct answers
   - simple local edits
   - ordinary complex coding where `oac-complex-coder` can plan and implement directly
+  - bounded feature implementation where target behavior, affected area, and validation path are already clear
   - documentation-only updates that do not need stage gates
 </when_to_use>
 
@@ -67,8 +70,8 @@ description: "Heavyweight OAC StageOrchestrator-inspired Codex workflow for full
   <mapping source="ContractManager" target="references/subagents/contract-manager.md">
     Use to define interfaces, API/data contracts, and integration boundaries before parallel implementation.
   </mapping>
-  <mapping source="ADRManager" target="references/subagents/adr-manager.md">
-    Use when the workflow creates or depends on architecture-binding decisions.
+  <mapping source="ADRManager" target="references/architecture-decision-gate.md">
+    Port only the decision-pressure detection and linkage checks. Haft remains the binding decision system; `h-reason` explores options and manual `$h-decide` records architecture decisions.
   </mapping>
   <mapping source="BatchExecutor and CoderAgent" target="references/subagents/batch-executor.md plus oac-complex-coder implementation batches">
     The ImplementationBatches stage delegates concrete implementation to `oac-complex-coder`, which may use runtime role templates when justified.
@@ -82,7 +85,9 @@ description: "Heavyweight OAC StageOrchestrator-inspired Codex workflow for full
   Read reference files progressively, only when that path applies:
   - `references/8-stage-delivery.md` for full stage details and gates.
   - `references/context-handoff.md` when creating context index or session context.
+  - `references/planning-artifacts.md` before producing Stage 1-5 planning outputs or implementation handoffs.
   - `references/planning-agents.md` before using planning-agent lenses.
+  - `references/architecture-decision-gate.md` when a stage creates or depends on architecture-binding choices.
   - `references/stage-tracking-schema.md` when creating stage-tracking JSON.
   - `references/subagents/*.md` before using the matching planning role template.
 </references>
@@ -90,11 +95,13 @@ description: "Heavyweight OAC StageOrchestrator-inspired Codex workflow for full
 <tier level="1" desc="Stage Discipline">
   - @north_star
   - @router_entry
+  - @delivery_scope_only
   - @implementation_engine_boundary
   - @context_before_planning
   - @context_handoff_minimal
   - @stage_gates_strict
   - @contracts_before_parallel_execution
+  - @architecture_decisions_via_haft
   - @codex_permissions_are_real
   - @failure_visible
   - @verify_before_done
@@ -106,9 +113,18 @@ description: "Heavyweight OAC StageOrchestrator-inspired Codex workflow for full
 
     Use this route when the output needs staged delivery artifacts, not just code edits. If discovery shows a bounded implementation task, downshift to `oac-complex-coder` before creating multi-stage artifacts.
 
+    Delivery-scope complexity signals:
+    - unclear architecture/domain boundaries
+    - multiple user or operational journeys
+    - MVP/current-scope slicing or prioritization tradeoffs
+    - contracts before parallel implementation
+    - several dependent batches with integration risk
+    - integration/release validation, rollback, or learning capture
+
     Output:
     - feature slug
     - reason this is multi-stage
+    - bounded implementation downshift decision when applicable
     - expected stages
     - context and approval boundaries
   </stage>
@@ -128,29 +144,33 @@ description: "Heavyweight OAC StageOrchestrator-inspired Codex workflow for full
 
   <stage id="1" name="ArchitectureDecomposition">
     Goal: define components, responsibilities, boundaries, integration points, and architecture constraints.
-    Read `references/8-stage-delivery.md`, `references/planning-agents.md`, and `references/subagents/architecture-analyzer.md` when architecture decomposition is non-trivial.
+    Read `references/8-stage-delivery.md`, `references/planning-agents.md`, `references/planning-artifacts.md`, and `references/subagents/architecture-analyzer.md` when architecture decomposition is non-trivial.
 
     Activities:
     - Identify system components and ownership boundaries.
     - Map data/control flow and integration points.
-    - Record assumptions, risks, and ADR references when known.
+    - Record assumptions, risks, and existing haft/ADR references when known.
+    - Produce `architecture.analysis.v1` inline or as an optional `.tmp` artifact when it improves handoff.
+    - Apply `references/architecture-decision-gate.md` if the stage introduces or depends on architecture-binding choices.
 
     Gate:
     - components identified
     - boundaries clear
     - integration points listed
     - unresolved architecture questions visible
+    - architecture-binding choices linked, deferred, or routed to `h-reason` / manual `$h-decide`
   </stage>
 
   <stage id="2" name="StoryMapping">
     Goal: convert the feature into user journeys, vertical slices, and acceptance criteria.
-    Read `references/subagents/story-mapper.md` when user journeys, vertical slices, or acceptance criteria need explicit mapping.
+    Read `references/planning-artifacts.md` and `references/subagents/story-mapper.md` when user journeys, vertical slices, or acceptance criteria need explicit mapping.
 
     Activities:
     - Identify actors or users affected by the change.
     - Map journeys or operational flows.
     - Define stories/slices with acceptance criteria.
     - Link slices to components from Stage 2.
+    - Produce `story.map.v1` inline or as an optional `.tmp` artifact when it improves handoff.
 
     Gate:
     - stories or slices are testable
@@ -160,13 +180,14 @@ description: "Heavyweight OAC StageOrchestrator-inspired Codex workflow for full
 
   <stage id="3" name="Prioritization">
     Goal: sequence slices by value, risk, dependency order, and implementation confidence.
-    Read `references/subagents/prioritization-engine.md` when sequencing tradeoffs matter.
+    Read `references/planning-artifacts.md` and `references/subagents/prioritization-engine.md` when sequencing tradeoffs matter.
 
     Activities:
     - Identify must-have versus deferred scope.
     - Map critical path and parallel opportunities.
     - Surface technical risks and missing context.
     - Decide which slices enter the current implementation batch.
+    - Produce `prioritization.plan.v1` inline or as an optional `.tmp` artifact when it improves handoff.
 
     Gate:
     - scope boundary is explicit
@@ -178,6 +199,7 @@ description: "Heavyweight OAC StageOrchestrator-inspired Codex workflow for full
     Goal: turn prioritized slices into atomic tasks and dependency-safe batches.
 
     Use `references/subagents/task-manager.md` as the multi-stage role template when delegation helps. It points to `oac-complex-coder/references/task-schema.md` for the canonical task schema and adds only stage-specific fields such as bounded context, vertical slice, contracts, ADRs, prioritization scores, release slice, and risk notes.
+    Use `references/planning-artifacts.md` contract `task.breakdown.v1` for the Stage 4 output shape.
 
     Gate:
     - tasks have acceptance criteria
@@ -188,17 +210,18 @@ description: "Heavyweight OAC StageOrchestrator-inspired Codex workflow for full
 
   <stage id="5" name="ContractDefinition">
     Goal: define integration contracts before parallel implementation.
-    Read `references/subagents/contract-manager.md` before defining contracts. Read `references/subagents/adr-manager.md` if the contract creates or depends on architecture-binding decisions.
+    Read `references/planning-artifacts.md` and `references/subagents/contract-manager.md` before defining contracts. Read `references/architecture-decision-gate.md` if the contract creates or depends on architecture-binding decisions.
 
     Activities:
     - Define interfaces, API contracts, schemas, events, or data shapes.
     - Map each contract to the tasks or components that implement/use it.
     - Validate contracts against architecture and acceptance criteria.
+    - Produce `contract.definition.v1` inline or as an optional `.tmp` artifact when it improves handoff.
 
     Gate:
     - all integration points have contracts or an explicit reason for no contract
     - parallel tasks have stable boundaries
-    - contract changes that bind architecture have operator approval
+    - contract changes that bind architecture are linked to existing decisions or stopped for `h-reason` / manual `$h-decide`
   </stage>
 
   <stage id="6" name="ImplementationBatches">
@@ -208,6 +231,7 @@ description: "Heavyweight OAC StageOrchestrator-inspired Codex workflow for full
     For each dependency-safe batch:
     1. Build a compact handoff:
        - current stage outputs
+       - `implementation.handoff.v1` summary
        - selected context files
        - reference files
        - task/subtask files or inline batch plan

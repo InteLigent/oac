@@ -3,6 +3,9 @@
 Use stage tracking when a multi-stage workflow spans several steps, sessions,
 or role handoffs.
 
+Read `planning-artifacts.md` before populating `outputs`. Each output should
+name the artifact contract it satisfies.
+
 Default path:
 
 `.tmp/sessions/{session-id}/stage-tracking.json`
@@ -20,10 +23,24 @@ Default path:
       "status": "pending",
       "started_at": null,
       "completed_at": null,
-      "outputs": [],
+      "outputs": [
+        {
+          "artifact_id": "architecture-analysis",
+          "contract_id": "architecture.analysis.v1",
+          "path": null,
+          "summary": "component and boundary summary",
+          "status": "ready"
+        }
+      ],
       "gate": {
         "verdict": "pending",
-        "criteria": [],
+        "criteria": [
+          {
+            "name": "boundaries-clear",
+            "status": "pending",
+            "evidence": []
+          }
+        ],
         "notes": []
       },
       "errors": []
@@ -51,3 +68,20 @@ Default path:
 - `skipped`
 
 Every skipped stage needs a reason. Every failed gate stops progression.
+
+## Output Contracts By Stage
+
+- `architecture-decomposition`: `architecture.analysis.v1` plus optional
+  `architecture.decision-gate.v1`.
+- `story-mapping`: `story.map.v1`.
+- `prioritization`: `prioritization.plan.v1`.
+- `enhanced-task-breakdown`: `task.breakdown.v1`.
+- `contract-definition`: `contract.definition.v1` plus optional
+  `architecture.decision-gate.v1`.
+- `implementation-batches`: `implementation.handoff.v1` and batch validation
+  summaries returned by `oac-complex-coder`.
+
+## Gate Criteria
+
+Gate criteria should be small, observable checks. Use `status: pass`, `blocked`,
+`failed`, or `skipped`; add a reason for anything except `pass`.

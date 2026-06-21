@@ -38,8 +38,8 @@ Valid until: 2026-09-12
 - Keep `oac-openagent-router` as route selection only; implementation belongs in focused helper skills.
 - Keep `oac-context-router` read-only; it selects minimum useful project context.
 - Keep `oac-external-docs` temporary/cacheable; do not copy external docs into durable project context.
-- Keep `oac-complex-coder` as the heavyweight path for complex work, not the default for simple edits.
-- Keep `oac-multi-stage-coder` as the heavyweight path for stage-gated feature/epic delivery. It uses `oac-complex-coder` as its implementation engine for concrete batches.
+- Keep `oac-complex-coder` as the path for bounded implementation, even when the implementation is multi-file or high-uncertainty; it is not the default for simple edits.
+- Keep `oac-multi-stage-coder` as the heavyweight path for delivery-scope feature/epic work that needs Stage 1-5 shaping before implementation. It uses `oac-complex-coder` as its implementation engine for concrete batches.
 - Keep `oac-verify-review` responsible for final validation and residual risk reporting.
 - Keep heavyweight workflow dependencies under each skill's `references/` tree as optional runtime role templates and schemas, not mandatory public skills or OpenCode registry clones.
 - Preserve human approval for large refactors, remote pushes, and architecture binding decisions.

@@ -6,6 +6,7 @@ Purpose: coordinate implementation batches in Stage 6 without duplicating
 Use this template to prepare handoff, then invoke `oac-complex-coder` for each
 concrete batch. Detailed batch policy lives in:
 
+- `../planning-artifacts.md` contract `implementation.handoff.v1`
 - `../../../oac-complex-coder/references/batch-execution.md`
 - `../../../oac-complex-coder/references/delegation-policy.md`
 - `../../../oac-complex-coder/references/role-output-contracts.md`
@@ -15,28 +16,29 @@ concrete batch. Detailed batch policy lives in:
 ```markdown
 ## Implementation Batch Handoff
 
-Feature: <slug>
-Batch: <id>
-Stage outputs:
-- <architecture/stories/priorities/contracts/tasks>
+Contract: implementation.handoff.v1
+Feature: [slug]
+Batch: [id]
+Planning artifacts:
+- [contract-id]: [path or inline summary]
 
 Context files:
-- <durable context>
+- [durable context]
 
 Reference files:
-- <source/tests/config/docs>
+- [source/tests/config/docs]
 
 Tasks:
-- <task ids or inline task plan>
+- [task ids or inline task plan]
 
 Contracts:
-- <contract names or files>
+- [contract names or files]
 
 Acceptance criteria:
-- <criteria>
+- [criteria]
 
 Approval boundary:
-- <boundary>
+- [boundary]
 ```
 
 Gate:

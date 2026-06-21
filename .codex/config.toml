@@ -21,3 +21,6 @@ approval_mode = "approve"
 
 [mcp_servers.haft.tools.haft_note]
 approval_mode = "approve"
+
+[mcp_servers.haft.tools.haft_problem]
+approval_mode = "approve"

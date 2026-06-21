@@ -40,7 +40,7 @@ Do not assume planned categories exist. Verify paths before recommending them.
 | OAC method transfer, context routing, MVI | `.agents/context/project/README.md` | `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/context/navigation.md` |
 | OAC OpenAgent-style task routing | `.agents/skills/oac-openagent-router/SKILL.md` | `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/agent/core/openagent.md` |
 | OAC OpenCoder-style complex coding | `.agents/skills/oac-complex-coder/SKILL.md` | `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/agent/core/opencoder.md` |
-| OAC StageOrchestrator-style delivery | `.agents/skills/oac-multi-stage-coder/SKILL.md` | `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/agent/subagents/core/stage-orchestrator.md` |
+| OAC StageOrchestrator-style delivery for delivery-scope complexity | `.agents/skills/oac-multi-stage-coder/SKILL.md` | `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/agent/subagents/core/stage-orchestrator.md` |
 | OAC project orchestration workflow | `.agents/skills/oac-multi-stage-coder/SKILL.md` | `/Users/vaceslav/Projects/opencode/OpenAgentsControl/.opencode/skill/project-orchestration/SKILL.md` |
 | OpenCoder runtime role templates | `.agents/skills/oac-complex-coder/references/delegation-policy.md` | `.agents/skills/oac-complex-coder/references/task-schema.md`, `.agents/skills/oac-complex-coder/references/batch-execution.md`, `.agents/skills/oac-complex-coder/references/role-output-contracts.md` |
 | Multi-stage planning templates | `.agents/skills/oac-multi-stage-coder/references/planning-agents.md` | `.agents/skills/oac-multi-stage-coder/references/subagents/architecture-analyzer.md` |
@@ -75,8 +75,8 @@ Do not assume planned categories exist. Verify paths before recommending them.
 - Use `context-then-simple-edit` when implementation is small but project conventions, standards, or domain rules matter.
 - Use `context-then-complex-work` when context risk combines with multi-file, architectural, dependency-ordered, or high-uncertainty work.
 - Invoke `oac-openagent-router` for top-level OAC-style route selection.
-- Invoke `oac-complex-coder` for multi-file, dependency-ordered, or high-uncertainty implementation work.
-- Invoke `oac-multi-stage-coder` for feature/epic delivery with stage gates, planning-agent style decomposition, contracts-before-implementation, parallel batches, integration validation, rollback, or learning capture.
+- Invoke `oac-complex-coder` for bounded multi-file, dependency-ordered, or high-uncertainty implementation work.
+- Invoke `oac-multi-stage-coder` only for delivery-scope complexity: feature/epic delivery that needs stage gates, planning-agent style decomposition, contracts-before-implementation, parallel batches, integration validation, rollback, or learning capture before implementation.
 - `oac-multi-stage-coder` uses `oac-complex-coder` as its implementation engine for concrete batches; it does not replace the complex implementation workflow.
 - Use heavyweight skill `references/` files progressively only when the selected route needs them.
 - Invoke `oac-external-docs` directly when current external API behavior is the primary risk.

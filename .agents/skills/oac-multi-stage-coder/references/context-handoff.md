@@ -3,6 +3,10 @@
 Use context handoff to keep multi-agent planning token-efficient. Store paths
 and compact metadata, not copied source.
 
+Read `planning-artifacts.md` before adding stage outputs. Store artifact ids,
+contract ids, paths, summaries, and gate verdicts. Do not embed full artifact
+content in the index.
+
 ## Context Index
 
 Default path:
@@ -17,14 +21,39 @@ Use for automated agent handoff.
   "request": "operator request summary",
   "context_files": ["durable standards/workflow docs"],
   "reference_files": ["source/test/config/docs"],
+  "artifact_contracts": [
+    "architecture.analysis.v1",
+    "story.map.v1",
+    "prioritization.plan.v1",
+    "task.breakdown.v1",
+    "contract.definition.v1",
+    "architecture.decision-gate.v1",
+    "implementation.handoff.v1"
+  ],
   "stage_outputs": {
-    "architecture": [],
+    "architecture": [
+      {
+        "artifact_id": "architecture-analysis",
+        "contract_id": "architecture.analysis.v1",
+        "path": null,
+        "summary": "component and boundary summary",
+        "gate_verdict": "pass"
+      }
+    ],
     "stories": [],
     "priorities": [],
+    "tasks": [],
     "contracts": [],
-    "tasks": []
+    "decision_gates": [],
+    "implementation_handoffs": []
   },
-  "agent_outputs": {},
+  "role_outputs": {
+    "architecture-analyzer": ["architecture-analysis"],
+    "story-mapper": [],
+    "prioritization-engine": [],
+    "task-manager": [],
+    "contract-manager": []
+  },
   "updated_at": "ISO timestamp"
 }
 ```
@@ -42,9 +71,25 @@ Required sections:
 - current request
 - context files
 - reference files
-- stage outputs
+- stage outputs by artifact contract id
+- gate verdicts and blocked/skipped reasons
 - constraints
 - exit criteria
+
+## Role Context Slices
+
+When delegating or emulating a planning role, pass the minimum useful slice:
+
+- ArchitectureAnalyzer: request, existing architecture/context files, relevant
+  source references, known decisions.
+- StoryMapper: request, `architecture.analysis.v1` summary/path, user/domain
+  context, acceptance constraints.
+- PrioritizationEngine: `story.map.v1`, business/context signals, dependency
+  constraints, effort confidence.
+- TaskManager: Stage 1-3 artifacts, contract references if present,
+  implementation context, verification needs.
+- ContractManager: architecture boundaries, task/batch needs, existing API/data
+  patterns, security/compatibility constraints.
 
 ## Rules
 
@@ -52,3 +97,4 @@ Required sections:
 - Shared/global context may only fill generic workflow/standards gaps.
 - Do not paste full source files into handoff artifacts.
 - Do not persist external docs into durable context.
+- If an artifact is inline-only, store `path: null` and a compact summary.

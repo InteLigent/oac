@@ -38,7 +38,7 @@ description: Top-level OAC-inspired Codex task router. Use when deciding whether
     If the task is multi-file, high-uncertainty, architectural, dependency-ordered, or requires planned verification, route to `oac-complex-coder`.
   </rule>
   <rule id="multi_stage_boundary">
-    If the task is feature/epic delivery with architecture decomposition, story mapping, prioritization, contracts, stage gates, parallel execution, integration validation, rollback, or learning capture, route to `oac-multi-stage-coder`. It may use `oac-complex-coder` as its implementation engine.
+    Route to `oac-multi-stage-coder` only for delivery-scope complexity: the request needs pre-implementation delivery shaping such as architecture decomposition, story mapping, prioritization, contracts, stage gates, parallel execution, integration validation, rollback, or learning capture. It may use `oac-complex-coder` as its implementation engine. Do not route ordinary complex implementation there just because the work is multi-file or called a feature.
   </rule>
   <rule id="verify_boundary">
     Route to `oac-verify-review` after complex work, behavior/API/test/security changes, failed or skipped verification, or explicit review/verify requests.
@@ -58,7 +58,7 @@ description: Top-level OAC-inspired Codex task router. Use when deciding whether
   - @external_docs_boundary: current external APIs need live docs
   - @context_boundary: project conventions need minimum useful context
   - @complex_boundary: complex coding goes to `oac-complex-coder`
-  - @multi_stage_boundary: full delivery orchestration goes to `oac-multi-stage-coder`
+  - @multi_stage_boundary: delivery-scope complexity goes to `oac-multi-stage-coder`
   - @verify_boundary: complex/risky work gets final verification
   - @do_not_clone_openagent_ceremony: keep router compact and Codex-native
 </tier>
@@ -79,7 +79,11 @@ description: Top-level OAC-inspired Codex task router. Use when deciding whether
     Decide whether native simple editing is enough or whether dependency ordering, multi-component planning, high uncertainty, or planned verification requires `oac-complex-coder`.
   </step>
   <step id="5" name="AssessDeliveryScope">
-    Decide whether the task is implementation-only or full delivery orchestration. Use `oac-multi-stage-coder` only when stage gates, planning-agent style decomposition, contracts-before-implementation, multi-batch coordination, integration validation, or rollback/learning capture are part of the request.
+    Decide whether the task is bounded implementation or delivery-scope complexity.
+
+    Bounded implementation: the desired behavior is already clear, affected area is known or discoverable with normal context, implementation can be planned directly, and success can be verified with focused tests/review. Use `oac-complex-coder` when this is still multi-file, dependency-ordered, high-uncertainty, or requires planned verification.
+
+    Delivery-scope complexity: the request needs pre-implementation delivery shaping before coding starts. Signals include unclear component/domain boundaries, multiple user or operational journeys, MVP/current-scope slicing, prioritization tradeoffs, contracts before parallel work, multiple dependent batches, integration/release validation, rollback planning, or learning capture. Use `oac-multi-stage-coder` only for this route.
   </step>
 </tier>
 
@@ -99,7 +103,7 @@ description: Top-level OAC-inspired Codex task router. Use when deciding whether
   <route id="context-then-complex-work" trigger="multi-file feature, architecture change, unclear dependency order, high uncertainty, or planned verification needed">
     Invoke `oac-context-router` when project conventions matter, then invoke `oac-complex-coder`. It owns planning, dependency ordering, optional subagents, implementation loop, and handoff to verification.
   </route>
-  <route id="multi-stage-work" trigger="feature/epic/initiative delivery, explicit stage gates, planning agents, contracts before implementation, parallel batches, integration validation, rollback, or learning capture">
+  <route id="multi-stage-work" trigger="delivery-scope complexity: feature/epic/initiative delivery that needs explicit stage gates, planning agents, contracts before implementation, parallel batches, integration validation, rollback, or learning capture">
     Invoke `oac-context-router` when project conventions matter, then invoke `oac-multi-stage-coder`. It owns the 8-stage SDLC workflow and uses `oac-complex-coder` for implementation batches instead of replacing it.
   </route>
   <route id="verify-review" trigger="complex work completed, behavior/API/test/security changes, failed or skipped verification, or user asks to verify/review">
@@ -123,7 +127,7 @@ description: Top-level OAC-inspired Codex task router. Use when deciding whether
   If external docs are required and network/tool access is unavailable, stop and report the missing docs boundary before implementation.
   If route is uncertain between simple-local-edit and context-then-simple-edit, use the cheap probe; if still unclear, route to `oac-context-router`.
   If the route is uncertain between context-then-simple-edit and context-then-complex-work, choose complex work only when extra planning/verification cost is justified by implementation complexity.
-  If the route is uncertain between `oac-complex-coder` and `oac-multi-stage-coder`, choose `oac-complex-coder` unless the request explicitly needs stage-gated feature delivery or multi-stage planning artifacts.
+  If the route is uncertain between `oac-complex-coder` and `oac-multi-stage-coder`, choose `oac-complex-coder` unless delivery-scope complexity is visible. A multi-file feature with clear target behavior is still bounded implementation.
 </conflict_resolution>
 
 ## Output

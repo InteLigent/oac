@@ -15,7 +15,7 @@ description: "Heavyweight OAC OpenCoder-inspired Codex workflow for complex codi
   <rule id="proposal_gate">Before broad implementation, present a concise approach, touched areas, context used, verification plan, and approval boundaries. If the operator already authorized the exact bounded change, this can be an update rather than a blocking question; still ask before scope expansion, major refactors, destructive actions, dependency/network operations requiring escalation, remote mutation, or architecture-binding choices.</rule>
   <rule id="codex_permissions_are_real_gate">Do not model OpenCode prompt permissions as security. Codex sandbox, explicit approvals, and project rules are the real enforcement layer.</rule>
   <rule id="external_docs_before_api_work">Use `oac-external-docs` before implementation when current third-party API, SDK, package, framework, tool, install, or migration behavior matters.</rule>
-  <rule id="multi_stage_escalation_boundary">If discovery shows the request is full feature/epic delivery with stage gates, planning agents, contracts-before-implementation, integration validation, rollback, or learning capture, stop before broad edits and route to `oac-multi-stage-coder`.</rule>
+  <rule id="multi_stage_escalation_boundary">If discovery shows delivery-scope complexity rather than bounded implementation, stop before broad edits and route to `oac-multi-stage-coder`. Signals: unclear architecture/domain boundaries, story mapping, prioritization, contracts-before-implementation, multi-batch delivery, integration validation, rollback, or learning capture.</rule>
   <rule id="incremental_execution">Implement one dependency-safe unit or batch at a time. Do not batch unrelated risky edits.</rule>
   <rule id="stop_visible_on_failure">When validation fails, surface the failure. Fix only when the fix is inside the current approved scope; otherwise stop and ask for approval before changing scope.</rule>
   <rule id="role_templates_are_optional">Use `references/subagents/*` role templates only when they add independent context gathering, parallel execution, review separation, docs separation, or long-task coordination. If no subagent tool is available, execute through the main Codex agent while preserving the same role boundaries.</rule>
@@ -81,7 +81,7 @@ description: "Heavyweight OAC OpenCoder-inspired Codex workflow for complex codi
   <stage id="0" name="Activation">
     Confirm this is the heavyweight path. Use this workflow for multi-file, architectural, dependency-ordered, high-uncertainty, long-running, or planned-verification work.
     If the request becomes simple after inspection, downshift to normal Codex simple editing and report why.
-    If the request is actually feature/epic delivery requiring 8-stage orchestration, route to `oac-multi-stage-coder` before broad implementation. Do not silently absorb that workflow.
+    If the request is actually delivery-scope feature/epic work requiring 8-stage orchestration, route to `oac-multi-stage-coder` before broad implementation. Do not silently absorb that workflow. If the feature target is clear and only implementation is complex, stay here.
   </stage>
 
   <stage id="1" name="Discover" required="true" writes="none">
@@ -266,6 +266,7 @@ description: "Heavyweight OAC OpenCoder-inspired Codex workflow for complex codi
   - Mandatory `.opencode/skills/task-management` CLI dependency.
   - Mandatory session/task JSON for small bounded work.
   - Full StageOrchestrator or 8-stage SDLC flow inside this skill.
+  - Stage 1-5 planning artifacts for bounded implementation work that can be planned directly.
   - Planning-agent pipeline as a mandatory OpenCoder dependency; that belongs in `oac-multi-stage-coder` when needed.
   - Blind parallel write execution.
   - "Stop and ask" for every small in-scope fix after a failing validation; ask only when the fix changes scope or crosses an approval boundary.

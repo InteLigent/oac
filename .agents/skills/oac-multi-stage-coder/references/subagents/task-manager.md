@@ -8,6 +8,7 @@ Use during Enhanced Task Breakdown.
 Delegate detailed implementation planning to the complex-coder references when
 the same schema is sufficient:
 
+- `../planning-artifacts.md` contract `task.breakdown.v1`
 - `../../../oac-complex-coder/references/task-schema.md`
 - `../../../oac-complex-coder/references/batch-execution.md`
 - `../../../oac-complex-coder/references/subagents/task-manager.md`
@@ -32,5 +33,6 @@ Gate:
 - dependencies are acyclic
 - parallel batches have disjoint write targets
 - every task maps to a slice or contract when applicable
+- output satisfies `task.breakdown.v1` inline or as an optional `.tmp` artifact
 - no implementation loop is duplicated here; Stage 6 hands concrete batches to
   `oac-complex-coder`
