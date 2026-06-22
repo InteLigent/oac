@@ -1,4 +1,4 @@
-# PrioritizationEngine Template
+# Prioritization Engine Template
 
 Purpose: sequence vertical slices by value, risk, dependency order, and critical
 path.

@@ -1,6 +1,6 @@
 ---
 name: oac-verify-review
-description: OAC-inspired verification and review workflow for Codex. Use after implementation or when asked to verify a change. Runs or recommends tests, lint, typecheck, build checks, reviews changed files for regressions, and reports residual risk without hiding failed validation.
+description: Verification and review workflow for Codex. Use after implementation or when asked to verify a change. Runs or recommends tests, lint, typecheck, build checks, reviews changed files for regressions, and reports residual risk without hiding failed validation.
 ---
 
 # OAC Verify Review

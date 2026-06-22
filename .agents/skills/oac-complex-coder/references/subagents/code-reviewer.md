@@ -1,7 +1,7 @@
-# CodeReviewer Template
+# Code Reviewer Template
 
 Purpose: read-only review for correctness, security, maintainability, test gaps,
-and mismatch with active OAC workflow boundaries.
+and mismatch with active workflow boundaries.
 
 Shared references:
 

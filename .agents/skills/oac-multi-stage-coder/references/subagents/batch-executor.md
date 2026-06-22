@@ -1,4 +1,4 @@
-# BatchExecutor Template
+# Batch Executor Template
 
 Purpose: coordinate implementation batches in Stage 6 without duplicating
 `oac-complex-coder`.

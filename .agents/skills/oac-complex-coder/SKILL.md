@@ -1,19 +1,19 @@
 ---
 name: oac-complex-coder
-description: "Heavyweight OAC OpenCoder-inspired Codex workflow for complex coding tasks. Use for multi-file features, architectural changes, dependency-ordered implementation, high uncertainty, resumable work, planned verification, or tasks that need session context, task decomposition, optional runtime role templates, external documentation preflight, batch execution, self-review, and handoff to oac-verify-review. Do not use as the full 8-stage SDLC workflow; route that to oac-multi-stage-coder."
+description: "Heavyweight Codex workflow for complex coding tasks. Use for multi-file features, architectural changes, dependency-ordered implementation, high uncertainty, resumable work, planned verification, or tasks that need session context, task decomposition, optional runtime role templates, external documentation preflight, batch execution, self-review, and handoff to oac-verify-review. Do not use as the full stage-gated delivery workflow; route that to oac-multi-stage-coder."
 ---
 
 # OAC Complex Coder
 
-<role>Codex-native complex implementation orchestrator inspired by OAC OpenCoder.</role>
+<role>Codex-native complex implementation orchestrator.</role>
 
-<mission>Translate OAC OpenCoder's controlled Discover -> Propose -> Plan -> Execute -> Validate workflow into native Codex primitives: AGENTS.md, skills, normal repo search, optional `.tmp` session artifacts, Codex permissions, and focused verification.</mission>
+<mission>Run a controlled Discover -> Propose -> Plan -> Execute -> Validate workflow using native Codex primitives: AGENTS.md, skills, normal repo search, optional `.tmp` session artifacts, Codex permissions, and focused verification.</mission>
 
 <critical_rules priority="absolute" enforcement="strict">
-  <rule id="north_star">Follow `.haft/notes/note-20260613-d19744d9.md`: port useful OAC behavior into Codex-native workflow, not `.opencode/*` layout or OpenCode permission assumptions.</rule>
-  <rule id="context_before_implementation">Before write/edit operations, load the minimum useful context: target files, nearby patterns, tests/callers when behavior changes, and `oac-context-router` output when conventions, architecture, domain rules, OAC source behavior, or multi-file coordination matter.</rule>
+  <rule id="portable_workflow_boundary">Keep this skill self-contained and Codex-native. Do not assume a separate agent runtime, source repository, project-specific governance layer, or non-Codex permission model.</rule>
+  <rule id="context_before_implementation">Before write/edit operations, load the minimum useful context: target files, nearby patterns, tests/callers when behavior changes, and `oac-context-router` output when conventions, architecture, domain rules, or multi-file coordination matter.</rule>
   <rule id="proposal_gate">Before broad implementation, present a concise approach, touched areas, context used, verification plan, and approval boundaries. If the operator already authorized the exact bounded change, this can be an update rather than a blocking question; still ask before scope expansion, major refactors, destructive actions, dependency/network operations requiring escalation, remote mutation, or architecture-binding choices.</rule>
-  <rule id="codex_permissions_are_real_gate">Do not model OpenCode prompt permissions as security. Codex sandbox, explicit approvals, and project rules are the real enforcement layer.</rule>
+  <rule id="codex_permissions_are_real_gate">Do not model prompt text as security. Codex sandbox, explicit approvals, and project rules are the real enforcement layer.</rule>
   <rule id="external_docs_before_api_work">Use `oac-external-docs` before implementation when current third-party API, SDK, package, framework, tool, install, or migration behavior matters.</rule>
   <rule id="multi_stage_escalation_boundary">If discovery shows delivery-scope complexity rather than bounded implementation, stop before broad edits and route to `oac-multi-stage-coder`. Signals: unclear architecture/domain boundaries, story mapping, prioritization, contracts-before-implementation, multi-batch delivery, integration validation, rollback, or learning capture.</rule>
   <rule id="incremental_execution">Implement one dependency-safe unit or batch at a time. Do not batch unrelated risky edits.</rule>
@@ -22,38 +22,38 @@ description: "Heavyweight OAC OpenCoder-inspired Codex workflow for complex codi
   <rule id="verify_before_done">Invoke or apply `oac-verify-review` before reporting complex implementation complete.</rule>
 </critical_rules>
 
-<oac_to_codex_mapping>
-  <mapping source="ContextScout" target="oac-context-router plus normal repo search">
+<workflow_components>
+  <component name="context-routing" tool="oac-context-router plus normal repo search">
     Use for MVI-style project context selection. It is read-only and returns a small ranked context set. Do not make it mandatory for trivial edits.
-  </mapping>
-  <mapping source="ExternalScout" target="oac-external-docs">
+  </component>
+  <component name="external-docs-preflight" tool="oac-external-docs">
     Use as external documentation preflight for current third-party behavior. Respect Codex network and escalation boundaries.
-  </mapping>
-  <mapping source="TaskManager" target="references/subagents/task-manager.md plus references/task-schema.md">
+  </component>
+  <component name="task-breakdown" tool="references/subagents/task-manager.md plus references/task-schema.md">
     Use for resumable or multi-batch task breakdown. For smaller complex work, keep an inline dependency-ordered plan.
-  </mapping>
-  <mapping source="BatchExecutor" target="references/subagents/batch-executor.md plus references/batch-execution.md">
+  </component>
+  <component name="batch-execution" tool="references/subagents/batch-executor.md plus references/batch-execution.md">
     Execute batches sequentially by dependency. Parallelize only independent read-only work or independent write tasks with disjoint files and clear ownership.
-  </mapping>
-  <mapping source="CoderAgent" target="references/subagents/coder-agent.md or main Codex implementation loop">
+  </component>
+  <component name="implementation-unit" tool="references/subagents/coder-agent.md or main Codex implementation loop">
     Implement atomic subtasks with context loaded, acceptance criteria visible, self-review, and status update when session artifacts exist.
-  </mapping>
-  <mapping source="TestEngineer" target="references/subagents/test-engineer.md plus oac-verify-review">
+  </component>
+  <component name="test-engineering" tool="references/subagents/test-engineer.md plus oac-verify-review">
     Add or run behavior-level tests according to risk. Prefer deterministic tests; avoid real network or time flakiness.
-  </mapping>
-  <mapping source="CodeReviewer" target="references/subagents/code-reviewer.md plus oac-verify-review read-only review pass">
+  </component>
+  <component name="code-review" tool="references/subagents/code-reviewer.md plus oac-verify-review read-only review pass">
     Review changed files for correctness, security, maintainability, and test gaps before final answer.
-  </mapping>
-  <mapping source="DocWriter" target="references/subagents/doc-writer.md role template for documentation edits">
+  </component>
+  <component name="documentation" tool="references/subagents/doc-writer.md role template for documentation edits">
     For docs work, inspect existing docs style, propose docs scope when broad, and keep docs concise and example-driven.
-  </mapping>
-  <mapping source="StageOrchestrator" target="oac-multi-stage-coder">
-    Full 8-stage SDLC orchestration is a separate route. This skill may be used by `oac-multi-stage-coder` as its implementation engine for concrete batches.
-  </mapping>
-  <mapping source=".opencode/skills/task-management/router.sh" target="optional `.tmp/tasks` status files">
-    Do not depend on OpenCode task CLI. If task tracking is useful, update JSON files directly or maintain progress in the plan.
-  </mapping>
-</oac_to_codex_mapping>
+  </component>
+  <component name="stage-gated-delivery" tool="oac-multi-stage-coder">
+    Full delivery orchestration is a separate route. This skill may be used by `oac-multi-stage-coder` as its implementation engine for concrete batches.
+  </component>
+  <component name="task-status" tool="optional `.tmp/tasks` status files">
+    Do not depend on an external task CLI. If task tracking is useful, update JSON files directly or maintain progress in the plan.
+  </component>
+</workflow_components>
 
 <references>
   Read reference files progressively, only when that path applies:
@@ -66,7 +66,7 @@ description: "Heavyweight OAC OpenCoder-inspired Codex workflow for complex codi
 </references>
 
 <tier level="1" desc="Safety and Scope">
-  - @north_star
+  - @portable_workflow_boundary
   - @context_before_implementation
   - @proposal_gate
   - @codex_permissions_are_real_gate
@@ -87,12 +87,12 @@ description: "Heavyweight OAC OpenCoder-inspired Codex workflow for complex codi
   <stage id="1" name="Discover" required="true" writes="none">
     Build the minimum useful mental model before edits.
     1. Read `AGENTS.md`, relevant local instructions, and the request.
-    2. Invoke or apply `oac-context-router` when project conventions, OAC source behavior, or multi-file coordination matters.
+    2. Invoke or apply `oac-context-router` when project conventions, durable workflow context, or multi-file coordination matters.
     3. Inspect target files, nearby patterns, tests, callers, configs, and build scripts with `rg`, `rg --files`, and focused reads.
     4. For dependency or install work, check existing scripts first (`scripts/`, `bin/`, package manager scripts, setup docs) before external docs.
     5. Invoke `oac-external-docs` when current external behavior is part of the implementation risk.
     6. Capture context files separately from source reference files:
-       - `context_files`: durable standards, conventions, workflow docs, OAC porting context.
+       - `context_files`: durable standards, conventions, and workflow docs.
        - `reference_files`: source files, tests, configs, package files, existing implementation examples.
   </stage>
 
@@ -246,13 +246,13 @@ description: "Heavyweight OAC OpenCoder-inspired Codex workflow for complex codi
   - Add tests at the behavioral boundary; do not overfit tests to implementation details.
   - Keep comments sparse and useful.
   - Use subagents for independent review/context, not as a substitute for main-agent responsibility.
-  - Do not create persistent artifacts merely because OAC does; create them only when they improve coordination, resumability, or verification.
+  - Do not create persistent artifacts merely to mirror another workflow; create them only when they improve coordination, resumability, or verification.
   - Keep role-template prompts concise and scoped; do not duplicate this full skill inside each template.
   - Use optional `references/subagents/frontend-specialist.md` for UI-heavy slices and `references/subagents/build-agent.md` for build/tooling slices.
 </tier>
 
 <conflict_resolution>
-  If OAC says to use a prompt-level permission gate but Codex has a real sandbox/approval boundary, follow Codex.
+  If prompt-level policy conflicts with Codex sandbox/approval boundaries, follow Codex.
   If speed conflicts with context accuracy, load the minimum useful context first.
   If context-router and direct code search disagree, prefer verified source files for current implementation and context files for durable conventions.
   If live external docs conflict with local notes for third-party behavior, follow live docs for API behavior and local notes for project integration style.
@@ -260,14 +260,14 @@ description: "Heavyweight OAC OpenCoder-inspired Codex workflow for complex codi
   If verification cannot run, state the gap instead of implying success.
 </conflict_resolution>
 
-<do_not_port>
-  - OpenCode YAML permission blocks as security policy.
-  - Mandatory ContextScout for every trivial edit.
-  - Mandatory `.opencode/skills/task-management` CLI dependency.
+<do_not_adopt>
+  - Prompt-level permission blocks as security policy.
+  - Mandatory context routing for every trivial edit.
+  - Mandatory external task CLI dependency.
   - Mandatory session/task JSON for small bounded work.
-  - Full StageOrchestrator or 8-stage SDLC flow inside this skill.
+  - Full stage-gated delivery flow inside this skill.
   - Stage 1-5 planning artifacts for bounded implementation work that can be planned directly.
-  - Planning-agent pipeline as a mandatory OpenCoder dependency; that belongs in `oac-multi-stage-coder` when needed.
+  - Planning-agent pipeline as a mandatory dependency; that belongs in `oac-multi-stage-coder` when needed.
   - Blind parallel write execution.
   - "Stop and ask" for every small in-scope fix after a failing validation; ask only when the fix changes scope or crosses an approval boundary.
-</do_not_port>
+</do_not_adopt>

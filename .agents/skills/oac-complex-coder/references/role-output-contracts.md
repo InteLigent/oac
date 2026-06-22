@@ -77,7 +77,7 @@ Next:
 ## Test Result
 
 ```markdown
-## TestEngineer Result
+## Test Engineer Result
 
 Scope: <behavior/contract>
 Status: pass|fail|blocked|not-run

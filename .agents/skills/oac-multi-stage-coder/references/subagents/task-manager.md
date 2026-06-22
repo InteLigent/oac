@@ -1,4 +1,4 @@
-# TaskManager Template
+# Task Manager Template
 
 Purpose: convert prioritized slices and contracts into atomic implementation
 tasks.

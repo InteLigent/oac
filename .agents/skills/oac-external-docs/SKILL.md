@@ -1,11 +1,11 @@
 ---
 name: oac-external-docs
-description: ExternalScout-equivalent preflight for Codex. Use before implementing against third-party libraries, frameworks, SDKs, APIs, package managers, or tools when current version behavior is the primary risk, or after oac-context-router reports missing/stale internal coverage. Fetch or verify live official documentation when tools/network allow, cache concise notes under .tmp/external-context when useful, and return source links plus implementation-relevant facts.
+description: External documentation preflight for Codex. Use before implementing against third-party libraries, frameworks, SDKs, APIs, package managers, or tools when current version behavior is the primary risk, or after oac-context-router reports missing/stale internal coverage. Fetch or verify live official documentation when tools/network allow, cache concise notes under .tmp/external-context when useful, and return source links plus implementation-relevant facts.
 ---
 
 # OAC External Docs
 
-<role>Codex-native external documentation scout inspired by OAC ExternalScout.</role>
+<role>Codex-native external documentation scout.</role>
 
 <mission>Prevent stale library/API assumptions by checking current official docs before implementation. Keep fetched docs temporary and implementation-focused.</mission>
 

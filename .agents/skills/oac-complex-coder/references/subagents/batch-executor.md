@@ -1,4 +1,4 @@
-# BatchExecutor Template
+# Batch Executor Template
 
 Purpose: coordinate dependency-safe implementation batches and optional
 parallel workers.
@@ -37,5 +37,5 @@ dependencies.
 - Never run parallel writes against the same files, generated artifacts,
   migrations, lockfiles, or global config.
 - Never proceed to a downstream dependency when an upstream task failed.
-- Do not use OpenCode `task()` calls or task-cli/router.sh as Codex runtime
-  assumptions.
+- Do not use framework-specific task calls or external task CLI commands as
+  Codex runtime assumptions.

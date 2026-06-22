@@ -7,9 +7,9 @@ Default path:
 
 `.tmp/tasks/{feature}/`
 
-This schema is a Codex-native translation of OAC TaskManager task files. It
-keeps the useful contract fields and drops OpenCode-specific task CLI
-assumptions.
+This schema defines lightweight task files for resumable Codex work. It keeps
+the contract fields needed for coordination without requiring an external task
+CLI.
 
 ## Context Reference Format
 
@@ -24,7 +24,7 @@ objects.
 {
   "path": ".agents/context/project/README.md",
   "lines": "12-40",
-  "reason": "OAC porting source anchors"
+  "reason": "project workflow context"
 }
 ```
 
@@ -118,6 +118,6 @@ Use only when supplied by multi-stage planning:
 - Use binary acceptance criteria: each item should be pass, fail, blocked, or
   not applicable.
 - Each subtask should be small enough for one focused implementation pass.
-- Do not introduce task files just to imitate OAC ceremony.
-- Do not require OpenCode task CLI commands. If status tracking is useful,
-  update these JSON fields directly or keep progress in the plan.
+- Do not introduce task files just to add process ceremony.
+- Do not require an external task CLI. If status tracking is useful, update
+  these JSON fields directly or keep progress in the plan.

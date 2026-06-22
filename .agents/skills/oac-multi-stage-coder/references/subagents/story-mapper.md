@@ -1,4 +1,4 @@
-# StoryMapper Template
+# Story Mapper Template
 
 Purpose: turn architecture and request context into user journeys, operational
 flows, vertical slices, and acceptance criteria.

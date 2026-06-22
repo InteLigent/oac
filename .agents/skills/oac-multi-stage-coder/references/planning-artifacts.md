@@ -1,7 +1,7 @@
 # Planning Artifact Contracts
 
 Use these contracts to make Stage 1-5 outputs stable without turning planning
-roles into large OpenCode-style prompt clones. A contract describes the shape of
+roles into large runtime-specific prompt clones. A contract describes the shape of
 the output. It does not require a file write.
 
 ## Rules
@@ -13,9 +13,9 @@ the output. It does not require a file write.
 - Keep outputs structured Markdown with JSON-ready fields: stable ids, arrays,
   explicit `none` values, and short rationale.
 - Do not fabricate precision. Mark unknown data as `unknown` with a reason.
-- Link existing haft decisions/notes when they govern the artifact.
+- Link existing decision records, notes, or ADRs when they govern the artifact.
 - Architecture-binding choices go through `architecture.decision-gate.v1`, then
-  `h-reason` and manual `$h-decide` when binding is required.
+  the project's reasoning/decision process when binding is required.
 
 ## Common Envelope
 
@@ -39,7 +39,7 @@ next_consumers: []
 
 ## architecture.analysis.v1
 
-Produced by Stage 1 / ArchitectureAnalyzer.
+Produced by Stage 1 / Architecture Analyzer.
 
 Required fields:
 
@@ -60,7 +60,7 @@ Stage gate:
 
 ## story.map.v1
 
-Produced by Stage 2 / StoryMapper.
+Produced by Stage 2 / Story Mapper.
 
 Required fields:
 
@@ -78,7 +78,7 @@ Stage gate:
 
 ## prioritization.plan.v1
 
-Produced by Stage 3 / PrioritizationEngine.
+Produced by Stage 3 / Prioritization Engine.
 
 Required fields:
 
@@ -98,7 +98,7 @@ Stage gate:
 
 ## task.breakdown.v1
 
-Produced by Stage 4 / TaskManager.
+Produced by Stage 4 / Task Manager.
 
 This contract extends `oac-complex-coder/references/task-schema.md`; do not
 duplicate the full task schema here.
@@ -120,7 +120,7 @@ Stage gate:
 
 ## contract.definition.v1
 
-Produced by Stage 5 / ContractManager.
+Produced by Stage 5 / Contract Manager.
 
 Required fields:
 
@@ -136,7 +136,7 @@ Stage gate:
 - All implementation-critical integration points have a contract or explicit
   no-contract reason.
 - Parallel work has stable boundaries.
-- Architecture-binding contract changes are linked to haft or blocked.
+- Architecture-binding contract changes are linked to existing decisions or blocked.
 
 ## architecture.decision-gate.v1
 
@@ -145,20 +145,21 @@ architecture-binding choices.
 
 Required fields:
 
-- `existing_decision_coverage`: haft decision/note or project ADR references.
+- `existing_decision_coverage`: decision record, note, or project ADR references.
 - `decision_pressure`: yes/no plus trigger.
 - `decision_question`: the choice that would bind architecture.
 - `alternatives_known`: options and visible tradeoffs.
 - `reversibility`: low/medium/high with rationale.
 - `consequence_if_unresolved`: implementation or integration impact.
-- `recommendation`: continue, defer, run `h-reason`, or stop for `$h-decide`.
+- `recommendation`: continue, defer, run the project's reasoning workflow, or stop for explicit operator decision.
 
 Gate:
 
 - Continue only when existing decision coverage is sufficient or no binding
   decision is needed.
-- Stop for haft reasoning when alternatives materially affect architecture,
-  public API, data model, security model, deployment boundary, or compatibility.
+- Stop for explicit reasoning/decision handling when alternatives materially
+  affect architecture, public API, data model, security model, deployment
+  boundary, or compatibility.
 
 ## implementation.handoff.v1
 

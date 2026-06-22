@@ -14,13 +14,13 @@ description: Select a small set of durable project context documents before comp
     Read `.agents/context/navigation.md` before selecting project context. Follow the manifest instead of guessing paths.
   </rule>
   <rule id="resolve_context_roots">
-    Resolve context roots from `.agents/context/navigation.md`. The local project context root is `.agents/context/`. If the manifest configures a shared OAC/Codex core context, use it only for generic core workflow or standards files.
+    Resolve context roots from `.agents/context/navigation.md`. The local project context root is `.agents/context/`. If the manifest configures a shared Codex workflow context, use it only for generic core workflow or standards files.
   </rule>
   <rule id="no_project_fallback_from_shared">
     Never use shared/global context as fallback for project-specific facts: architecture, domain model, API routes, schemas, local test commands, deployment topology, feature behavior, or business rules. If local project context is missing, report missing coverage and rely on normal repo search by the main agent.
   </rule>
   <rule id="invocation_boundary">
-    This skill should be invoked by the universal router, an OAC-specific router, or the operator after context routing is deemed useful. The router above this skill owns task classification and dispatch. If this skill is invoked accidentally for a trivial task, return "no router context needed" and stop.
+    This skill should be invoked by a higher-level router or the operator after context routing is deemed useful. The router above this skill owns task classification and dispatch. If this skill is invoked accidentally for a trivial task, return "no router context needed" and stop.
   </rule>
   <rule id="verify_before_recommend">
     Never recommend a file path that has not been confirmed to exist.
@@ -49,10 +49,10 @@ description: Select a small set of durable project context documents before comp
 
 <tier level="2" desc="Core Workflow">
   <stage id="1" name="ResolveRoots">
-    Read `.agents/context/navigation.md`. Determine local project context routes and whether a shared OAC/Codex core context is configured. If local `core/` context is missing, shared core may fill only generic standards/workflow gaps. Do not use shared core for project-specific facts.
+    Read `.agents/context/navigation.md`. Determine local project context routes and whether a shared Codex workflow context is configured. If local `core/` context is missing, shared core may fill only generic standards/workflow gaps. Do not use shared core for project-specific facts.
   </stage>
   <stage id="2" name="UnderstandIntent">
-    Identify whether the request needs project-specific context, generic workflow standards, OAC source behavior, current external docs, or no router context.
+    Identify whether the request needs project-specific context, generic workflow standards, current external docs, or no router context.
   </stage>
   <stage id="3" name="SelectInternalContext">
     Follow `.agents/context/navigation.md`. Rank results as critical, high, or medium. Select 1-3 files for focused routing and 2-5 files for complex routing. Keep the selection under 5 files unless the operator explicitly asks for a full audit.

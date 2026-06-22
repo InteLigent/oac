@@ -1,4 +1,4 @@
-# ContractManager Template
+# Contract Manager Template
 
 Purpose: define interfaces and integration contracts before implementation
 batches run in parallel.
@@ -69,7 +69,7 @@ Gate verdict: pass|blocked|failed|skipped
 - OpenAPI is useful only for HTTP API contracts where the project uses it; do
   not force OpenAPI onto internal interfaces, events, or data shapes.
 - Architecture-binding contract changes go through the architecture decision
-  gate and, when needed, `h-reason` plus manual `$h-decide`.
+  gate and, when needed, the project's explicit reasoning/decision process.
 
 ## Role-Specific Gate
 

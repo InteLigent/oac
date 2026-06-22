@@ -1,0 +1,9 @@
+.cache/
+.venv*/
+.tmp/
+.env
+.env.*
+!.env.example
+eval-runs/
+eval-workspace/
+evals/agent-skill-eval/workspaces/

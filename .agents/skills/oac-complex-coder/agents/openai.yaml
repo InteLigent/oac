@@ -1,6 +1,6 @@
 interface:
   display_name: "OAC Complex Coder"
-  short_description: "Run OAC-style complex coding workflow"
-  default_prompt: "Use $oac-complex-coder to run the OAC-style complex implementation workflow for this multi-file or dependency-ordered coding task. Escalate full stage-gated feature delivery to $oac-multi-stage-coder."
+  short_description: "Run complex Codex coding workflow"
+  default_prompt: "Use $oac-complex-coder to run the complex implementation workflow for this multi-file or dependency-ordered coding task. Escalate full stage-gated feature delivery to $oac-multi-stage-coder."
 policy:
   allow_implicit_invocation: true

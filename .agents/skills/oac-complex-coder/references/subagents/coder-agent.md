@@ -1,4 +1,4 @@
-# CoderAgent Template
+# Coder Agent Template
 
 Purpose: implement one atomic coding subtask with context loaded and
 self-review before handoff.
@@ -39,6 +39,6 @@ Do not use when the task needs architecture or stage decisions before coding.
 
 - Execute one atomic task at a time.
 - Do not reorder subtasks unless the orchestrator changes the dependency graph.
-- Do not use mandatory ContextScout behavior from OAC literally; use provided
-  context, and escalate to `oac-context-router` only when context risk remains.
+- Use provided context, and escalate to `oac-context-router` only when context
+  risk remains.
 - Return the Role Result from `../role-output-contracts.md`.

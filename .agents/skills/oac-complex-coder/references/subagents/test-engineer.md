@@ -1,4 +1,4 @@
-# TestEngineer Template
+# Test Engineer Template
 
 Purpose: design and run deterministic behavior-level validation.
 

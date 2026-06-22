@@ -1,17 +1,17 @@
 ---
 name: oac-openagent-router
-description: Top-level OAC-inspired Codex task router. Use when deciding whether a request should be answered directly, handled by native Codex simple editing with minimum local context, routed through oac-context-router because context risk is high, run oac-external-docs as an external API preflight, escalate to oac-complex-coder, escalate to oac-multi-stage-coder, or finish with oac-verify-review. This skill classifies and dispatches only; it must not become the implementation protocol.
+description: Top-level Codex task router. Use when deciding whether a request should be answered directly, handled by native Codex simple editing with minimum local context, routed through oac-context-router because context risk is high, run oac-external-docs as an external API preflight, escalate to oac-complex-coder, escalate to oac-multi-stage-coder, or finish with oac-verify-review. This skill classifies and dispatches only; it must not become the implementation protocol.
 ---
 
-# OAC OpenAgent Router
+# OAC Workflow Router
 
-<role>Codex-native routing layer inspired by OAC OpenAgent.</role>
+<role>Codex-native routing layer.</role>
 
 <mission>Classify incoming work, select the lightest adequate workflow, preserve approval boundaries, and dispatch to focused `oac-*` skills. Do not implement complex work inside this router.</mission>
 
 <critical_rules priority="absolute" enforcement="strict">
-  <rule id="north_star">
-    Follow `.haft/notes/note-20260613-d19744d9.md`: build a portable Codex-native OAC starter kit, not a literal `.opencode/*` port.
+  <rule id="portable_workflow_boundary">
+    Keep this skill self-contained and Codex-native. Do not assume a separate agent runtime, source repository, project-specific governance layer, or non-Codex permission model.
   </rule>
   <rule id="router_only">
     Classify and dispatch. Do not absorb implementation, verification, or external-doc fetching procedures that belong in helper skills.
@@ -43,13 +43,13 @@ description: Top-level OAC-inspired Codex task router. Use when deciding whether
   <rule id="verify_boundary">
     Route to `oac-verify-review` after complex work, behavior/API/test/security changes, failed or skipped verification, or explicit review/verify requests.
   </rule>
-  <rule id="do_not_clone_openagent_ceremony">
-    Do not port OpenAgent's monolithic execution workflow, OpenCode permission YAML, TaskManager/BatchExecutor examples, session cleanup, or `/context` operations into this router.
+  <rule id="do_not_absorb_runtime_ceremony">
+    Do not absorb monolithic execution workflows, prompt-level permission schemas, task execution examples, session cleanup, or context commands into this router.
   </rule>
 </critical_rules>
 
 <tier level="1" desc="Dispatch Constraints">
-  - @north_star: translate OAC ideas into Codex-native skills
+  - @portable_workflow_boundary: keep installed skills self-contained and Codex-native
   - @router_only: this skill does not implement complex work
   - @minimum_required_context: native simple edits still need local context
   - @context_risk_over_file_count: route by context risk, not only by file count
@@ -60,7 +60,7 @@ description: Top-level OAC-inspired Codex task router. Use when deciding whether
   - @complex_boundary: complex coding goes to `oac-complex-coder`
   - @multi_stage_boundary: delivery-scope complexity goes to `oac-multi-stage-coder`
   - @verify_boundary: complex/risky work gets final verification
-  - @do_not_clone_openagent_ceremony: keep router compact and Codex-native
+  - @do_not_absorb_runtime_ceremony: keep router compact and Codex-native
 </tier>
 
 <tier level="2" desc="Routing Evaluation">
@@ -117,7 +117,7 @@ description: Top-level OAC-inspired Codex task router. Use when deciding whether
   - Do not invoke `oac-context-router` when the target file and nearby analogs already provide enough pattern.
   - Do not invoke `oac-complex-coder` just because context was needed; context-then-simple-edit is valid.
   - Keep the user-facing route summary short.
-  - Preserve Haft decisions as rationale, not runtime bureaucracy.
+  - Preserve project decisions and ADRs as rationale, not runtime bureaucracy.
 </tier>
 
 <conflict_resolution>
@@ -133,7 +133,7 @@ description: Top-level OAC-inspired Codex task router. Use when deciding whether
 ## Output
 
 ```markdown
-## OAC Route
+## Workflow Route
 
 Route: direct-answer|simple-local-edit|context-then-simple-edit|external-docs-preflight|context-then-complex-work|multi-stage-work|verify-review
 Reason: one sentence

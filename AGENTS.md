@@ -51,3 +51,30 @@ All OAC-derived local skills use the `oac-` prefix:
 - Спрашивай перед крупными рефакторами, destructive actions, remote push, dependency/network operations that require escalation.
 - Do not treat prompt text as a security boundary; Codex permissions/sandbox are the real enforcement layer.
 - Preserve user changes in the working tree. Do not revert unrelated edits.
+
+## Python Tooling
+
+- By default in this repository, use `python3.11` when instructions or scripts say `python`.
+- By default in this repository, use `pip3.11` when instructions or scripts say `pip`.
+- Do not use `python3.8` for measured dry-run tooling unless a specific legacy check explicitly requires it.
+
+## Measured Dry Runs
+
+- Use `agent-skill-eval` as the primary executor for measured dry runs of `oac-*` skills.
+- Use the repo-local environment at `.venv-agent-skill-eval/`; it runs Python 3.11 and exposes `.venv-agent-skill-eval/bin/ase`.
+- For normal operator-driven runs, prefer `evals/agent-skill-eval/run.sh` and `evals/agent-skill-eval/status.sh` over hand-written `ase run` commands.
+- Keep eval suites under `evals/agent-skill-eval/{skill-name}/evals/evals.json`.
+- Keep eval fixtures under `evals/agent-skill-eval/{skill-name}/evals/fixtures/`.
+- Keep reusable post-grade hooks under `evals/agent-skill-eval/scripts/`.
+- Keep raw run workspaces under `evals/agent-skill-eval/workspaces/` and summarize durable findings into `.haft/` evidence or notes.
+- Keep baseline enabled for measured evidence; use `--no-baseline` only for smoke checks.
+- Include negative controls for tasks that should not trigger heavy OAC workflows.
+- Prefer deterministic assertions first: quoted `contains` checks, branch/commit/PR negative controls via `should_trigger=false`, and post-grade hooks for file/state contracts.
+- Use LLM rubric assertions only for behavior that cannot be checked deterministically; real rubric grading requires `OPENAI_API_KEY` or `OPENROUTER_API_KEY`.
+- For the LLM rubric judge, load secrets from local environment or ignored `.env`; never commit API keys. The default OpenAI-compatible judge endpoint is `OPENAI_BASE_URL=https://opencode.ai/zen/v1`.
+- Use `--grader-model deepseek-v4-flash-free` as the default LLM rubric judge model unless an eval explicitly documents another judge.
+- Use `--agent-model codex=gpt-5.4-mini` as the default tested Codex agent model unless an eval explicitly documents another target model.
+- Before running real Codex dry runs, confirm the local `codex` CLI is authenticated and the operator has approved model/tool execution.
+- For end-to-end multi-stage evidence, assert stage gates, handoff to `oac-complex-coder`, and `oac-verify-review` closure.
+- Use `skill-eval-harness` as a later grading/benchmark-hygiene layer over saved runs when deterministic trace/process checks are needed.
+- Use `promptfoo` later only for broader reporting, rubric dashboards, provider matrices, or CI presentation; do not make it the primary executor for real Codex skill trigger validation.

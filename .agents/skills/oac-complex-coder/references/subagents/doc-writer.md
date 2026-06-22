@@ -1,4 +1,4 @@
-# DocWriter Template
+# Doc Writer Template
 
 Purpose: update documentation concisely and consistently with project style.
 

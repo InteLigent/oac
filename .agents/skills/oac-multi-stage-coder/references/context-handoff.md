@@ -80,15 +80,15 @@ Required sections:
 
 When delegating or emulating a planning role, pass the minimum useful slice:
 
-- ArchitectureAnalyzer: request, existing architecture/context files, relevant
+- Architecture Analyzer: request, existing architecture/context files, relevant
   source references, known decisions.
-- StoryMapper: request, `architecture.analysis.v1` summary/path, user/domain
+- Story Mapper: request, `architecture.analysis.v1` summary/path, user/domain
   context, acceptance constraints.
-- PrioritizationEngine: `story.map.v1`, business/context signals, dependency
+- Prioritization Engine: `story.map.v1`, business/context signals, dependency
   constraints, effort confidence.
-- TaskManager: Stage 1-3 artifacts, contract references if present,
+- Task Manager: Stage 1-3 artifacts, contract references if present,
   implementation context, verification needs.
-- ContractManager: architecture boundaries, task/batch needs, existing API/data
+- Contract Manager: architecture boundaries, task/batch needs, existing API/data
   patterns, security/compatibility constraints.
 
 ## Rules

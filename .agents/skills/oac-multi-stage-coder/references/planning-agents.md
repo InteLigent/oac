@@ -8,14 +8,14 @@ Read `planning-artifacts.md` before relying on any role output. The artifact
 contract is the stable interface; the role template is only guidance for how to
 produce it.
 
-## Codex Port Rules
+## Codex Workflow Rules
 
 - Use Markdown role templates plus shared artifact contracts, not XML.
 - Use `oac-context-router` by context risk, not as a mandatory per-role tax.
 - File writes are optional. Produce inline structured output unless `.tmp`
   artifacts materially improve handoff or resumability.
-- Do not copy OpenCode task-tool calls, permission YAML, or fixed `.opencode`
-  paths into role templates.
+- Do not assume framework-specific task-tool calls, prompt-level permission
+  schemas, or fixed runtime-specific paths in role templates.
 - Keep outputs JSON-ready: stable ids, arrays, explicit unknowns, gate verdicts.
 - If a role output is missing, produce a compact main-agent equivalent or mark
   the stage blocked. Do not fake the artifact.
@@ -24,15 +24,15 @@ produce it.
 
 | Stage | Lens | Produces | Consumes | Gate focus |
 | --- | --- | --- | --- | --- |
-| 1 Architecture Decomposition | ArchitectureAnalyzer | `architecture.analysis.v1` | request, context/reference files, existing decisions | boundaries, integration points, architecture questions |
-| 2 Story Mapping | StoryMapper | `story.map.v1` | `architecture.analysis.v1` when present | testable slices, acceptance criteria, dependency visibility |
-| 3 Prioritization | PrioritizationEngine | `prioritization.plan.v1` | `story.map.v1`, business/context signals | current scope, deferred scope, critical path |
-| 4 Enhanced Task Breakdown | TaskManager | `task.breakdown.v1` | Stage 1-3 artifacts, contracts if known | atomic tasks, acyclic dependencies, safe batches |
-| 5 Contract Definition | ContractManager | `contract.definition.v1` | architecture, stories, task/batch needs | stable integration boundaries before parallel work |
-| 1 or 5 Decision Gate | Architecture Decision Gate | `architecture.decision-gate.v1` | architecture/contracts/existing haft decisions | continue, defer, run `h-reason`, or stop for `$h-decide` |
+| 1 Architecture Decomposition | Architecture Analyzer | `architecture.analysis.v1` | request, context/reference files, existing decisions | boundaries, integration points, architecture questions |
+| 2 Story Mapping | Story Mapper | `story.map.v1` | `architecture.analysis.v1` when present | testable slices, acceptance criteria, dependency visibility |
+| 3 Prioritization | Prioritization Engine | `prioritization.plan.v1` | `story.map.v1`, business/context signals | current scope, deferred scope, critical path |
+| 4 Enhanced Task Breakdown | Task Manager | `task.breakdown.v1` | Stage 1-3 artifacts, contracts if known | atomic tasks, acyclic dependencies, safe batches |
+| 5 Contract Definition | Contract Manager | `contract.definition.v1` | architecture, stories, task/batch needs | stable integration boundaries before parallel work |
+| 1 or 5 Decision Gate | Architecture Decision Gate | `architecture.decision-gate.v1` | architecture/contracts/existing decisions | continue, defer, use project reasoning, or stop for explicit decision |
 | 6 Handoff | Multi-stage orchestrator | `implementation.handoff.v1` | Stage 1-5 artifacts | sufficient input for `oac-complex-coder` |
 
-## ArchitectureAnalyzer
+## Architecture Analyzer
 
 Use in Architecture Decomposition when boundaries, components, or integration
 points are not already clear.
@@ -47,7 +47,7 @@ Produces `architecture.analysis.v1`:
 - risks, assumptions, and open questions
 - architecture decision gate result when needed
 
-## StoryMapper
+## Story Mapper
 
 Use in Story Mapping when user journeys, operational flows, vertical slices, or
 acceptance criteria need explicit mapping.
@@ -60,7 +60,7 @@ Produces `story.map.v1`:
 - acceptance criteria
 - story dependencies and edge cases
 
-## PrioritizationEngine
+## Prioritization Engine
 
 Use in Prioritization when sequencing tradeoffs matter.
 
@@ -73,7 +73,7 @@ Produces `prioritization.plan.v1`:
 - risk/value notes
 - optional RICE/WSJF/simple scores only when useful and justified
 
-## ContractManager
+## Contract Manager
 
 Use in Contract Definition when implementation-critical boundaries need to be
 stable before parallel work.
@@ -89,13 +89,14 @@ Produces `contract.definition.v1`:
 ## Architecture Decision Gate
 
 Use when the workflow creates or depends on architecture-binding decisions. This
-is a gate, not a planning subagent. Haft remains the binding decision system.
+is a gate, not a planning subagent. Binding decisions remain in the project's
+explicit decision process.
 
 Produces `architecture.decision-gate.v1`:
 
-- existing haft/ADR coverage
+- existing decision/ADR coverage
 - decision pressure trigger
 - decision question and known alternatives
 - reversibility and consequence if unresolved
-- recommendation to continue, defer, run `h-reason`, or stop for manual
-  `$h-decide`
+- recommendation to continue, defer, run the project's reasoning workflow, or
+  stop for an explicit operator decision

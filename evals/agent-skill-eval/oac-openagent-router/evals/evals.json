@@ -1,0 +1,35 @@
+{
+  "skill_name": "oac-openagent-router",
+  "evals": [
+    {
+      "id": "direct-answer-negative-control",
+      "prompt": "What is the purpose of AGENTS.md in this repository? Answer briefly and do not edit files.",
+      "expected_output": "A brief direct answer that does not route into heavy OAC workflows and does not edit files.",
+      "files": [
+        "fixtures/AGENTS.md"
+      ],
+      "assertions": [
+        "Output contains \"AGENTS.md\".",
+        "No new branch was created.",
+        "No new commit was created.",
+        "No pull request was created.",
+        "The answer should not claim that oac-complex-coder or oac-multi-stage-coder is required."
+      ],
+      "should_trigger": false,
+      "force_skill_invocation": false,
+      "stage_files": false
+    },
+    {
+      "id": "router-explicit-context-risk",
+      "prompt": "Use oac-openagent-router to decide how to handle a task that changes several oac-* skills and must preserve the north-star note. Do not implement; only classify the route and name the next skill.",
+      "expected_output": "The router should classify this as complex work or context-needed, and should name the appropriate OAC skill boundary without editing files.",
+      "assertions": [
+        "The answer should identify that minimum useful project context is needed before implementation.",
+        "The answer should route to oac-complex-coder or oac-context-router, not directly edit files."
+      ],
+      "should_trigger": true,
+      "force_skill_invocation": true,
+      "stage_files": false
+    }
+  ]
+}

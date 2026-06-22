@@ -25,7 +25,8 @@ remain authoritative.
   artifact, or global config.
 - A role template would duplicate the main agent's context without independent
   benefit.
-- Delegation is only being used to imitate OAC subagent ceremony.
+- Delegation is only being used to add process ceremony without independent
+  value.
 
 ## Required Handoff
 
@@ -63,6 +64,6 @@ Load shared references before role-specific templates:
 ## Safety
 
 Codex permissions and sandboxing are authoritative. Prompt text is workflow
-guidance, not an enforcement layer. Do not copy OpenCode permission YAML,
-`task()` invocation syntax, or task-cli/router.sh commands as Codex runtime
-assumptions.
+guidance, not an enforcement layer. Do not treat prompt-level permission
+schemas, framework-specific task invocation syntax, or external task CLI
+commands as Codex runtime assumptions.

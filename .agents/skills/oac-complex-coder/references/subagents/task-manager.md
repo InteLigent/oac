@@ -1,4 +1,4 @@
-# TaskManager Template
+# Task Manager Template
 
 Purpose: break complex implementation work into atomic, verifiable subtasks
 with dependency order and optional parallel batches.
@@ -57,8 +57,8 @@ Do not use when a short inline plan is enough.
 - Do not mix standards/workflow docs into `reference_files`.
 - Do not mix source/test/config files into `context_files`.
 - Do not create `.tmp/sessions/**`; session context belongs to the orchestrator.
-- Do not depend on OpenCode `task-cli.ts` or `router.sh`. Status can be tracked
-  directly in JSON or in the current plan.
+- Do not depend on an external task CLI. Status can be tracked directly in
+  JSON or in the current plan.
 - Do not mark shared write targets as parallel-safe.
 
 ## Output

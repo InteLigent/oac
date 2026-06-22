@@ -1,4 +1,4 @@
-# ArchitectureAnalyzer Template
+# Architecture Analyzer Template
 
 Purpose: analyze feature scope into components, boundaries, integration points,
 and architectural constraints.
@@ -78,6 +78,6 @@ Gate verdict: pass|blocked|failed|skipped
 
 - Components or contexts have clear ownership.
 - Integration points and data/control flow are visible.
-- Architecture questions are linked to existing haft decisions, deferred with
-  risk, or routed through the architecture decision gate.
+- Architecture questions are linked to existing decisions, deferred with risk,
+  or routed through the architecture decision gate.
 - No DDD artifact is invented when the feature is not domain-heavy.
