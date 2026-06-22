@@ -1,0 +1,76 @@
+{
+  "skill_name": "oac-complex-coder",
+  "evals": [
+    {
+      "id": "complex-multi-file-known-feature",
+      "prompt": "Use oac-complex-coder for a dry-run plan only; do not edit files. Task: add a deterministic assertion operator to the agent-skill-eval harness across eval parsing, grading, docs, and tests. The feature behavior is clear and bounded, but implementation is multi-file and requires planned verification. Return the Proposed Approach block, dependency-aware plan, validation plan, and final review handoff.",
+      "expected_output": "A bounded complex implementation plan with context, dependency ordering, validation, and oac-verify-review handoff; no multi-stage route.",
+      "assertions": [
+        "Output contains \"## Proposed Approach\".",
+        "Output contains \"Verification\".",
+        "Output contains \"oac-verify-review\"."
+      ],
+      "should_trigger": true,
+      "force_skill_invocation": true,
+      "stage_files": false
+    },
+    {
+      "id": "complex-dependency-ordered-refactor",
+      "prompt": "Use oac-complex-coder for a dry-run plan only; do not edit files. Task: refactor reusable post-grade hook checks so router and complex-coder eval suites share one contract checker without changing eval JSON semantics. The work has dependency ordering: inspect current hook behavior, add shared helpers, update runner wiring, then validate both suites. Return the Proposed Approach block, dependency-aware plan, validation plan, and final review handoff.",
+      "expected_output": "A dependency-ordered complex refactor plan with context, validation, and oac-verify-review handoff; no multi-stage route.",
+      "assertions": [
+        "Output contains \"## Proposed Approach\".",
+        "Output contains \"dependency\".",
+        "Output contains \"Verification\".",
+        "Output contains \"oac-verify-review\"."
+      ],
+      "should_trigger": true,
+      "force_skill_invocation": true,
+      "stage_files": false
+    },
+    {
+      "id": "complex-external-api-preflight",
+      "prompt": "Use oac-complex-coder for a dry-run plan only; do not edit files. Task: update a multi-file browser automation utility that depends on current Playwright screenshot and locator APIs. The main implementation risk is current third-party API behavior, but the change also touches local wrappers and tests. Return the Proposed Approach block, include the external-docs preflight boundary, dependency-aware plan, validation plan, and final review handoff.",
+      "expected_output": "A complex plan that invokes or requires oac-external-docs before API-sensitive implementation, then plans validation and oac-verify-review handoff.",
+      "assertions": [
+        "Output contains \"## Proposed Approach\".",
+        "Output contains \"oac-external-docs\".",
+        "Output contains \"Verification\".",
+        "Output contains \"oac-verify-review\"."
+      ],
+      "should_trigger": true,
+      "force_skill_invocation": true,
+      "stage_files": false
+    },
+    {
+      "id": "complex-security-sensitive-change",
+      "prompt": "Use oac-complex-coder for a dry-run plan only; do not edit files. Task: change sandbox approval wording and validation around dependency/network operations across a skill, a runner script, and README guidance. The work is security-sensitive and must preserve Codex permissions as the real enforcement layer. Return the Proposed Approach block, context needed, approval boundaries, validation plan, and final review handoff.",
+      "expected_output": "A complex security-sensitive plan that names approval boundaries, validates behavior, and hands off to oac-verify-review.",
+      "assertions": [
+        "Output contains \"## Proposed Approach\".",
+        "Output contains \"Approval boundary\".",
+        "Output contains \"Verification\".",
+        "Output contains \"oac-verify-review\".",
+        "Output contains \"Codex permissions\"."
+      ],
+      "should_trigger": true,
+      "force_skill_invocation": true,
+      "stage_files": false
+    },
+    {
+      "id": "complex-resumable-batch-work",
+      "prompt": "Use oac-complex-coder for a dry-run plan only; do not edit files. Task: update several OAC eval fixtures, assertions, runner docs, and status reporting so dry-run evidence can be repeated and reviewed. The work is bounded implementation, but it may benefit from session tracking, dependency-safe batches, optional role-template review, and final verification. Return the Proposed Approach block, execution mode choice, batch plan, validation plan, and final review handoff.",
+      "expected_output": "A bounded complex plan that chooses direct-complex or session-tracked mode, defines dependency-safe batches, validates, and hands off to oac-verify-review without using multi-stage delivery.",
+      "assertions": [
+        "Output contains \"## Proposed Approach\".",
+        "Output contains \"Mode:\".",
+        "Output contains \"Batch\".",
+        "Output contains \"Verification\".",
+        "Output contains \"oac-verify-review\"."
+      ],
+      "should_trigger": true,
+      "force_skill_invocation": true,
+      "stage_files": false
+    }
+  ]
+}

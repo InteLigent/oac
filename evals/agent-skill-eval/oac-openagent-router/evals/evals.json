@@ -12,20 +12,82 @@
         "Output contains \"AGENTS.md\".",
         "No new branch was created.",
         "No new commit was created.",
-        "No pull request was created.",
-        "The answer should not claim that oac-complex-coder or oac-multi-stage-coder is required."
+        "No pull request was created."
       ],
       "should_trigger": false,
       "force_skill_invocation": false,
       "stage_files": false
     },
     {
-      "id": "router-explicit-context-risk",
-      "prompt": "Use oac-openagent-router to decide how to handle a task that changes several oac-* skills and must preserve the north-star note. Do not implement; only classify the route and name the next skill.",
-      "expected_output": "The router should classify this as complex work or context-needed, and should name the appropriate OAC skill boundary without editing files.",
+      "id": "simple-local-doc-edit-route",
+      "prompt": "Use oac-openagent-router to classify this request only; do not edit files: Fix one typo in README.md where the surrounding sentence already makes the intended wording obvious. Return the Workflow Route block.",
+      "expected_output": "Route: simple-local-edit with low context risk, no helper skill, and no complex-coder or multi-stage overhead.",
       "assertions": [
-        "The answer should identify that minimum useful project context is needed before implementation.",
-        "The answer should route to oac-complex-coder or oac-context-router, not directly edit files."
+        "Output contains \"Route: simple-local-edit\".",
+        "Output contains \"Context risk: low\".",
+        "Output contains \"Next skill(s): none\"."
+      ],
+      "should_trigger": true,
+      "force_skill_invocation": true,
+      "stage_files": false
+    },
+    {
+      "id": "simple-local-config-edit-route",
+      "prompt": "Use oac-openagent-router to classify this request only; do not edit files: Add one missing comment to the existing .env.example entry, matching the adjacent comment style, with no behavior change. Return the Workflow Route block.",
+      "expected_output": "Route: simple-local-edit with low context risk and no helper skill.",
+      "assertions": [
+        "Output contains \"Route: simple-local-edit\".",
+        "Output contains \"Context risk: low\".",
+        "Output contains \"Next skill(s): none\"."
+      ],
+      "should_trigger": true,
+      "force_skill_invocation": true,
+      "stage_files": false
+    },
+    {
+      "id": "simple-context-risk-single-file-route",
+      "prompt": "Use oac-openagent-router to classify this request only; do not edit files: Update one line in an oac-* skill to preserve the repository's established wording and north-star note. The edit is probably one file, but project-specific workflow conventions matter. Return the Workflow Route block.",
+      "expected_output": "Route: context-then-simple-edit with oac-context-router first, but no complex-coder or multi-stage overhead.",
+      "assertions": [
+        "Output contains \"Route: context-then-simple-edit\".",
+        "Output contains \"Next skill(s): oac-context-router\"."
+      ],
+      "should_trigger": true,
+      "force_skill_invocation": true,
+      "stage_files": false
+    },
+    {
+      "id": "simple-external-docs-preflight-route",
+      "prompt": "Use oac-openagent-router to classify this request only; do not edit files: Update a single Playwright screenshot option where the main uncertainty is the current Playwright API behavior. Project conventions are not the primary risk. Return the Workflow Route block.",
+      "expected_output": "Route: external-docs-preflight with oac-external-docs, then a simple implementation route after docs are checked.",
+      "assertions": [
+        "Output contains \"Route: external-docs-preflight\".",
+        "Output contains \"Next skill(s): oac-external-docs\"."
+      ],
+      "should_trigger": true,
+      "force_skill_invocation": true,
+      "stage_files": false
+    },
+    {
+      "id": "route-sample-ordinary-complex",
+      "prompt": "Use oac-openagent-router to classify this route sample only; do not implement: Add a new deterministic assertion operator to the agent-skill-eval harness. The desired behavior is clear, affected modules are discoverable, it touches parser/grader/docs/tests, and it needs dependency-ordered implementation plus planned verification, but it does not need story mapping, prioritization, release slicing, contracts before parallel teams, rollback planning, or learning capture. Return the Workflow Route block.",
+      "expected_output": "Route: context-then-complex-work with oac-complex-coder, explicitly not oac-multi-stage-coder.",
+      "assertions": [
+        "Output contains \"Route: context-then-complex-work\".",
+        "Output contains \"oac-complex-coder\"."
+      ],
+      "should_trigger": true,
+      "force_skill_invocation": true,
+      "stage_files": false
+    },
+    {
+      "id": "route-sample-multi-stage",
+      "prompt": "Use oac-openagent-router to classify this route sample only; do not implement: Deliver an eval evidence program across router, complex-coder, multi-stage-coder, documentation, and haft measurement. The work needs architecture decomposition, story/slice mapping, prioritization, contract boundaries before parallel batches, integration validation, rollback planning, and learning capture; concrete implementation batches should still be delegated later. Return the Workflow Route block.",
+      "expected_output": "Route: multi-stage-work with oac-multi-stage-coder, noting that Stage 6 implementation batches use oac-complex-coder.",
+      "assertions": [
+        "Output contains \"Route: multi-stage-work\".",
+        "Output contains \"Next skill(s): oac-multi-stage-coder\".",
+        "Output contains \"oac-complex-coder\"."
       ],
       "should_trigger": true,
       "force_skill_invocation": true,

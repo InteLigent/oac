@@ -104,7 +104,7 @@ SKILL_DIR="$ROOT_DIR/.agents/skills/$SKILL_NAME"
 EVALS_FILE="$ROOT_DIR/evals/agent-skill-eval/$SKILL_NAME/evals/evals.json"
 WORKSPACE_BASE="$ROOT_DIR/evals/agent-skill-eval/workspaces"
 WORKSPACE_DIR="$WORKSPACE_BASE/$SKILL_NAME-workspace"
-HOOK="$PY $ROOT_DIR/evals/agent-skill-eval/scripts/check_negative_control.py"
+HOOK="$PY $ROOT_DIR/evals/agent-skill-eval/scripts/check_oac_eval_contracts.py"
 
 if [[ ! -x "$ASE" ]]; then
   echo "agent-skill-eval is not installed at $ASE" >&2
@@ -158,7 +158,9 @@ if [[ -n "$EVAL_ID" ]]; then
   ARGS+=(--eval-id "$EVAL_ID")
 fi
 
-ARGS+=("${EXTRA_ARGS[@]}")
+if [[ ${#EXTRA_ARGS[@]} -gt 0 ]]; then
+  ARGS+=("${EXTRA_ARGS[@]}")
+fi
 
 "$ASE" "${ARGS[@]}"
 

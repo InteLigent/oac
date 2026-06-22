@@ -49,6 +49,16 @@ Run the full `oac-openagent-router` suite:
 evals/agent-skill-eval/run.sh
 ```
 
+Run the `dec-20260612-0a9d7366` eval-plan suites:
+
+```sh
+evals/agent-skill-eval/run.sh --skill oac-openagent-router
+evals/agent-skill-eval/run.sh --skill oac-complex-coder
+```
+
+The case inventory and pass thresholds live in
+`evals/agent-skill-eval/oac-openagent-router/EVAL_PLAN.md`.
+
 Run another skill suite:
 
 ```sh
@@ -124,7 +134,7 @@ behavior.
   --no-baseline \
   --agent-model codex=gpt-5.4-mini \
   --grader-model deepseek-v4-flash-free \
-  --post-grade-command ".venv-agent-skill-eval/bin/python evals/agent-skill-eval/scripts/check_negative_control.py"
+  --post-grade-command ".venv-agent-skill-eval/bin/python evals/agent-skill-eval/scripts/check_oac_eval_contracts.py"
 ```
 
 ## Run a Codex dry run
@@ -146,7 +156,7 @@ Focused negative-control run:
   --budget-action fail \
   --agent-model codex=gpt-5.4-mini \
   --grader-model deepseek-v4-flash-free \
-  --post-grade-command ".venv-agent-skill-eval/bin/python evals/agent-skill-eval/scripts/check_negative_control.py"
+  --post-grade-command ".venv-agent-skill-eval/bin/python evals/agent-skill-eval/scripts/check_oac_eval_contracts.py"
 ```
 
 Full suite:
@@ -162,7 +172,7 @@ Full suite:
   --budget-action fail \
   --agent-model codex=gpt-5.4-mini \
   --grader-model deepseek-v4-flash-free \
-  --post-grade-command ".venv-agent-skill-eval/bin/python evals/agent-skill-eval/scripts/check_negative_control.py"
+  --post-grade-command ".venv-agent-skill-eval/bin/python evals/agent-skill-eval/scripts/check_oac_eval_contracts.py"
 ```
 
 Add `--no-baseline` only for smoke checks. Keep baseline enabled for measured
