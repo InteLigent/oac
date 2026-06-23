@@ -54,6 +54,11 @@ to `oac-multi-stage-coder`.
 
 ## Commands
 
+The wrapper keeps the public invocation stable while loading the target skill
+from `evals/agent-skill-eval/skills-under-test/{skill-name}`. Do not point
+these dry runs at OAC directories under `.agents/skills`; those skills are not
+installed in the normal project catalog.
+
 Validate suite files:
 
 ```sh

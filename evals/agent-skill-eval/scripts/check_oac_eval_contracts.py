@@ -64,6 +64,116 @@ def check_negative_control(checks: list[dict], run_path: Path, evals_path: Path)
         checks.append(result("AGENTS.md fixture was not modified", False, "workspace AGENTS.md differs from fixture"))
 
 
+def repo_root() -> Path:
+    return Path(__file__).resolve().parents[3]
+
+
+def read_json(path: Path) -> dict:
+    try:
+        value = json.loads(read_text(path))
+    except json.JSONDecodeError:
+        return {}
+    return value if isinstance(value, dict) else {}
+
+
+def run_meta(run_path: Path, output_dir: Path | None) -> dict:
+    candidates = [run_path / "run_meta.json"]
+    if output_dir is not None:
+        candidates.append(output_dir.parent / "run_meta.json")
+
+    for candidate in candidates:
+        meta = read_json(candidate)
+        if meta:
+            return meta
+    return {}
+
+
+def skill_name_from_meta(run_path: Path, output_dir: Path | None, evals_path: Path) -> str:
+    meta = run_meta(run_path, output_dir)
+    skill_name = meta.get("skill_name")
+    if isinstance(skill_name, str) and skill_name:
+        return skill_name
+
+    evals = read_json(evals_path)
+    skill_name = evals.get("skill_name")
+    return skill_name if isinstance(skill_name, str) else ""
+
+
+def check_no_repo_installed_oac_skills(checks: list[dict]) -> None:
+    installed_root = repo_root() / ".agents" / "skills"
+    installed = sorted(path.name for path in installed_root.glob("oac-*") if path.is_dir())
+    checks.append(
+        result(
+            "Repository has no installed OAC skill directories under .agents/skills",
+            not installed,
+            "none found" if not installed else ", ".join(installed),
+        )
+    )
+
+
+def check_run_metadata_target_skill(
+    checks: list[dict],
+    run_path: Path,
+    output_dir: Path | None,
+    skill_name: str,
+) -> None:
+    meta = run_meta(run_path, output_dir)
+    checks.append(
+        result(
+            "Run metadata identifies the target skill-under-test",
+            meta.get("with_skill") is True and meta.get("skill_name") == skill_name,
+            f"with_skill={meta.get('with_skill')}, skill_name={meta.get('skill_name')}",
+        )
+    )
+
+
+def check_skill_source_under_test(checks: list[dict], skill_name: str) -> None:
+    expected_source = os.environ.get("ASE_EXPECTED_SKILL_SOURCE", "")
+    source = Path(expected_source) if expected_source else repo_root() / "evals" / "agent-skill-eval" / "skills-under-test" / skill_name
+    expected_parent = repo_root() / "evals" / "agent-skill-eval" / "skills-under-test"
+    try:
+        in_expected_tree = source.resolve().is_relative_to(expected_parent.resolve())
+    except FileNotFoundError:
+        in_expected_tree = False
+
+    checks.append(
+        result(
+            "Skill source comes from evals/agent-skill-eval/skills-under-test",
+            in_expected_tree and source.name == skill_name,
+            str(source),
+        )
+    )
+    checks.append(
+        result(
+            "Skill-under-test has SKILL.md",
+            (source / "SKILL.md").is_file(),
+            str(source / "SKILL.md"),
+        )
+    )
+
+
+def check_workspace_only_target_skill(checks: list[dict], run_path: Path, skill_name: str) -> None:
+    workspace_skills = run_path / ".agents" / "skills"
+    if not workspace_skills.exists():
+        checks.append(
+            result(
+                "Workspace installed skill surface is absent or cleaned",
+                True,
+                ".agents/skills not present after run",
+            )
+        )
+        return
+
+    installed = sorted(path.name for path in workspace_skills.iterdir() if path.is_dir())
+    checks.append(
+        result(
+            "Workspace contains only the target skill-under-test",
+            installed == [skill_name],
+            ", ".join(installed) if installed else "no skills installed",
+        )
+    )
+
+
 def check_simple_lightweight(checks: list[dict], output: str, run_path: Path) -> None:
     for marker in [
         "Route: context-then-complex-work",
@@ -104,8 +214,13 @@ def main() -> None:
     output_dir = Path(output_dir_raw) if output_dir_raw else None
     evals_path = Path(os.environ["ASE_EVALS_PATH"])
     output = output_for(run_path, output_dir)
+    skill_name = skill_name_from_meta(run_path, output_dir, evals_path)
 
     checks: list[dict] = []
+    check_no_repo_installed_oac_skills(checks)
+    check_run_metadata_target_skill(checks, run_path, output_dir, skill_name)
+    check_skill_source_under_test(checks, skill_name)
+    check_workspace_only_target_skill(checks, run_path, skill_name)
 
     if eval_id == "direct-answer-negative-control":
         check_negative_control(checks, run_path, evals_path)

@@ -1,7 +1,17 @@
 # agent-skill-eval setup
 
 This directory contains repo-local setup notes for measured dry runs of the
-`oac-*` Codex skills.
+`oac-*` Codex skills under test.
+
+The canonical skill sources are eval-only artifacts:
+
+```sh
+evals/agent-skill-eval/skills-under-test/{skill-name}
+```
+
+Do not install `oac-*` skills under `.agents/skills` for normal repository work.
+Use `run.sh --skill NAME` to pass one target skill-under-test to an isolated
+dry-run workspace.
 
 ## Python
 
@@ -126,7 +136,7 @@ behavior.
 ```sh
 .venv-agent-skill-eval/bin/ase run \
   --agent fake \
-  --skill .agents/skills/oac-openagent-router \
+  --skill evals/agent-skill-eval/skills-under-test/oac-openagent-router \
   --evals evals/agent-skill-eval/oac-openagent-router/evals/evals.json \
   --workspace evals/agent-skill-eval/workspaces \
   --eval-id direct-answer-negative-control \
@@ -147,7 +157,7 @@ Focused negative-control run:
 ```sh
 .venv-agent-skill-eval/bin/ase run \
   --agent codex \
-  --skill .agents/skills/oac-openagent-router \
+  --skill evals/agent-skill-eval/skills-under-test/oac-openagent-router \
   --evals evals/agent-skill-eval/oac-openagent-router/evals/evals.json \
   --workspace evals/agent-skill-eval/workspaces \
   --eval-id direct-answer-negative-control \
@@ -164,7 +174,7 @@ Full suite:
 ```sh
 .venv-agent-skill-eval/bin/ase run \
   --agent codex \
-  --skill .agents/skills/oac-openagent-router \
+  --skill evals/agent-skill-eval/skills-under-test/oac-openagent-router \
   --evals evals/agent-skill-eval/oac-openagent-router/evals/evals.json \
   --workspace evals/agent-skill-eval/workspaces \
   --runs 1 \

@@ -21,7 +21,7 @@ usage() {
 Usage: evals/agent-skill-eval/run.sh [options] [-- extra ase args]
 
 Options:
-  --skill NAME          Skill name under .agents/skills (default: oac-openagent-router)
+  --skill NAME          Skill name under evals/agent-skill-eval/skills-under-test (default: oac-openagent-router)
   --eval-id ID          Run one eval case only
   --agent NAME          Agent to run: codex, fake, opencode, claude-code (default: codex)
   --agent-model MODEL   Agent model spec (default: codex=gpt-5.4-mini)
@@ -100,11 +100,11 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-SKILL_DIR="$ROOT_DIR/.agents/skills/$SKILL_NAME"
+SKILL_DIR="$ROOT_DIR/evals/agent-skill-eval/skills-under-test/$SKILL_NAME"
 EVALS_FILE="$ROOT_DIR/evals/agent-skill-eval/$SKILL_NAME/evals/evals.json"
 WORKSPACE_BASE="$ROOT_DIR/evals/agent-skill-eval/workspaces"
 WORKSPACE_DIR="$WORKSPACE_BASE/$SKILL_NAME-workspace"
-HOOK="$PY $ROOT_DIR/evals/agent-skill-eval/scripts/check_oac_eval_contracts.py"
+HOOK="ASE_EXPECTED_SKILL_SOURCE=$SKILL_DIR $PY $ROOT_DIR/evals/agent-skill-eval/scripts/check_oac_eval_contracts.py"
 
 if [[ ! -x "$ASE" ]]; then
   echo "agent-skill-eval is not installed at $ASE" >&2
@@ -131,6 +131,7 @@ fi
 
 echo "Running agent-skill-eval"
 echo "  skill:        $SKILL_NAME"
+echo "  skill source: $SKILL_DIR"
 echo "  evals:        $EVALS_FILE"
 echo "  agent:        $AGENT"
 echo "  agent model:  $AGENT_MODEL"

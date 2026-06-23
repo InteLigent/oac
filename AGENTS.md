@@ -2,7 +2,7 @@
 
 ## Scope
 
-This repository is a Codex-native starter kit that ports the useful parts of OpenAgentsControl into portable Codex primitives. Do not copy `.opencode/*` layout or OpenCode-specific permission assumptions 1:1.
+This repository is a Codex-native development and evaluation harness for porting the useful parts of OpenAgentsControl into portable Codex primitives. Do not copy `.opencode/*` layout or OpenCode-specific permission assumptions 1:1.
 
 Primary source reference for OAC behavior:
 
@@ -10,11 +10,18 @@ Primary source reference for OAC behavior:
 
 ## North Star
 
-Follow `.haft/notes/note-20260613-d19744d9.md` before expanding the skill set. Build practical coding workflow reuse: stable context, controlled planning, explicit approval boundaries, and verification.
+Follow `.haft/notes/note-20260613-d19744d9.md` and active notes that relate to it, especially `.haft/notes/note-20260623-d89328b2.md`, before expanding the skill set or
+  installer surface. Build practical coding workflow reuse: stable context, controlled planning, explicit approval boundaries, and verification.
 
-## Skill Namespace
+## OAC Skills Under Test
 
-All OAC-derived local skills use the `oac-` prefix:
+OAC-derived workflow skills use the `oac-` prefix, but in this repository they are artifacts under test, not installed day-to-day project skills.
+
+Canonical sources live under:
+
+`evals/agent-skill-eval/skills-under-test/{skill-name}`
+
+Do not add `oac-*` directories under `.agents/skills` unless a new haft decision supersedes `dec-20260623-2bd0143c` (V1: eval-only source tree).
 
 - `oac-openagent-router`
 - `oac-context-router`
@@ -23,7 +30,9 @@ All OAC-derived local skills use the `oac-` prefix:
 - `oac-external-docs`
 - `oac-verify-review`
 
-## Workflow Boundaries
+## Under-Test Workflow Boundaries
+
+When a measured dry run installs one of these skills into an isolated workspace, these are the expected contracts:
 
 - `oac-openagent-router` classifies and dispatches only.
 - `oac-context-router` selects minimum useful project context and stays read-only.
@@ -31,18 +40,16 @@ All OAC-derived local skills use the `oac-` prefix:
 - `oac-complex-coder` handles complex multi-file work with planning, incremental execution, optional subagents, and verification.
 - `oac-multi-stage-coder` handles feature/epic delivery with stage gates and uses `oac-complex-coder` as the implementation engine.
 - `oac-verify-review` validates changes and reports residual risk.
-- Heavyweight workflow dependencies live under each skill's `references/` tree, not as public skills or OpenCode registry clones.
+- Heavyweight workflow dependencies live under each skill's `references/` tree inside `skills-under-test`, not as installed project skills or OpenCode registry clones.
 
 ## Minimum Context Discipline
 
 - Never make blind implementation edits. Read the target file and surrounding code before changing it.
 - For simple local edits, also inspect a nearby pattern when style matters and tests/callers when behavior changes.
-- Use `oac-context-router` by context risk, not file count. One-file changes still need MVI context when project conventions, architecture, domain rules, API contracts, tests, build, release, docs, auth, security, database, migrations, or unfamiliar modules are involved.
-- Use `oac-external-docs` directly when current third-party API/framework/SDK behavior is the primary risk. Use `oac-context-router` first when project conventions, internal coverage, or MVI context may affect how that external API should be used.
-- Use `oac-complex-coder` for multi-file, dependency-ordered, architectural, high-uncertainty, or planned-verification work.
-- Use `oac-multi-stage-coder` for feature/epic delivery that needs architecture decomposition, story mapping, prioritization, contracts-before-implementation, stage gates, parallel batches, integration validation, rollback, or learning capture.
-- Use focused verification for simple edits and `oac-verify-review` for complex work, behavior/API/test/security changes, or skipped/failed verification.
-- Use `oac-complex-coder/references/subagents/*` and `oac-multi-stage-coder/references/subagents/*` as internal runtime role templates only when delegation is justified.
+- For normal repository work, use native Codex behavior plus installed governance/project skills. Do not load or invoke `oac-*` skills from `skills-under-test` except during measured dry runs or explicit artifact-under-test inspection.
+- For third-party API/framework/SDK uncertainty, verify current official docs before editing.
+- Use focused verification for simple edits and explicit validation/review for behavior/API/test/security changes or skipped/failed checks.
+- Treat `skills-under-test/*/references/subagents/*` as runtime role templates for eval targets, not normal project subagents.
 
 ## Operator Rules
 
@@ -63,6 +70,7 @@ All OAC-derived local skills use the `oac-` prefix:
 - Use `agent-skill-eval` as the primary executor for measured dry runs of `oac-*` skills.
 - Use the repo-local environment at `.venv-agent-skill-eval/`; it runs Python 3.11 and exposes `.venv-agent-skill-eval/bin/ase`.
 - For normal operator-driven runs, prefer `evals/agent-skill-eval/run.sh` and `evals/agent-skill-eval/status.sh` over hand-written `ase run` commands.
+- Keep canonical `oac-*` skill sources under `evals/agent-skill-eval/skills-under-test/{skill-name}`.
 - Keep eval suites under `evals/agent-skill-eval/{skill-name}/evals/evals.json`.
 - Keep eval fixtures under `evals/agent-skill-eval/{skill-name}/evals/fixtures/`.
 - Keep reusable post-grade hooks under `evals/agent-skill-eval/scripts/`.
