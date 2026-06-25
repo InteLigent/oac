@@ -111,7 +111,7 @@ evidence_required:
   - Dry runs show that simple tasks and complex tasks use different workflow paths.
 ```
 
-In scope: local Codex governance and workflow carriers for the OAC-to-Codex adaptation. This includes `AGENTS.md`, `.codex/config.toml`, OAC-prefixed `.agents/skills/oac-*` skills, planned `.agents/context/*`, and `.haft/*` artifacts that explain and verify the workflow.
+In scope: local Codex governance and workflow carriers for the OAC-to-Codex adaptation. This includes `AGENTS.md`, `.codex/config.toml`, eval-only `oac-*` skill sources, the installed target `.agents/skills/oac-*` surface, `.oac/context/*`, and `.haft/*` artifacts that explain and verify the workflow.
 
 Out of scope: OpenCode runtime behavior, direct cloning of `.opencode` agent semantics, product application code, remote CI/release automation, and any mechanism that binds architectural decisions without explicit `$h-decide`.
 

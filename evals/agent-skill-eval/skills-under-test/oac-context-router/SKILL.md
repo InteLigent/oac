@@ -11,10 +11,10 @@ description: Select a small set of durable project context documents before comp
 
 <critical_rules priority="absolute" enforcement="strict">
   <rule id="read_navigation_first">
-    Read `.agents/context/navigation.md` before selecting project context. Follow the manifest instead of guessing paths.
+    Read `.oac/context/navigation.md` before selecting project context. Follow the manifest instead of guessing paths.
   </rule>
   <rule id="resolve_context_roots">
-    Resolve context roots from `.agents/context/navigation.md`. The local project context root is `.agents/context/`. If the manifest configures a shared Codex workflow context, use it only for generic core workflow or standards files.
+    Resolve context roots from `.oac/context/navigation.md`. The local project context root is `.oac/context/`. If the manifest configures a shared Codex workflow context, use it only for generic core workflow or standards files.
   </rule>
   <rule id="no_project_fallback_from_shared">
     Never use shared/global context as fallback for project-specific facts: architecture, domain model, API routes, schemas, local test commands, deployment topology, feature behavior, or business rules. If local project context is missing, report missing coverage and rely on normal repo search by the main agent.
@@ -37,7 +37,7 @@ description: Select a small set of durable project context documents before comp
 </critical_rules>
 
 <tier level="1" desc="Critical Operations">
-  - @read_navigation_first: read `.agents/context/navigation.md` first
+  - @read_navigation_first: read `.oac/context/navigation.md` first
   - @resolve_context_roots: use local project context first; shared core only if configured
   - @no_project_fallback_from_shared: never import project facts from global/shared context
   - @invocation_boundary: higher-level router owns classification and dispatch
@@ -49,13 +49,13 @@ description: Select a small set of durable project context documents before comp
 
 <tier level="2" desc="Core Workflow">
   <stage id="1" name="ResolveRoots">
-    Read `.agents/context/navigation.md`. Determine local project context routes and whether a shared Codex workflow context is configured. If local `core/` context is missing, shared core may fill only generic standards/workflow gaps. Do not use shared core for project-specific facts.
+    Read `.oac/context/navigation.md`. Determine local project context routes and whether a shared Codex workflow context is configured. If local `core/` context is missing, shared core may fill only generic standards/workflow gaps. Do not use shared core for project-specific facts.
   </stage>
   <stage id="2" name="UnderstandIntent">
     Identify whether the request needs project-specific context, generic workflow standards, current external docs, or no router context.
   </stage>
   <stage id="3" name="SelectInternalContext">
-    Follow `.agents/context/navigation.md`. Rank results as critical, high, or medium. Select 1-3 files for focused routing and 2-5 files for complex routing. Keep the selection under 5 files unless the operator explicitly asks for a full audit.
+    Follow `.oac/context/navigation.md`. Rank results as critical, high, or medium. Select 1-3 files for focused routing and 2-5 files for complex routing. Keep the selection under 5 files unless the operator explicitly asks for a full audit.
   </stage>
   <stage id="4" name="CheckInternalCoverageBeforeExternal">
     Detect mentioned libraries/frameworks/packages. Search selected context and navigation routes for internal coverage. If no internal context covers the library-specific API/version/integration details, add an External Docs Required section. The main agent must invoke `oac-external-docs`, fetch live official docs, or use an available docs tool before implementing.
@@ -87,7 +87,7 @@ description: Select a small set of durable project context documents before comp
 Routing scope: focused|complex|accidental-trivial
 
 Resolved roots:
-- Local project context: `.agents/context/`
+- Local project context: `.oac/context/`
 - Shared core context: configured|not-configured|not-used
 - Shared core limit: generic standards/workflows only; never project-specific facts
 

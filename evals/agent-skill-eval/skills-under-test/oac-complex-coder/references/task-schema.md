@@ -17,12 +17,12 @@ CLI.
 objects.
 
 ```json
-".agents/context/project/README.md"
+".oac/context/project/README.md"
 ```
 
 ```json
 {
-  "path": ".agents/context/project/README.md",
+  "path": ".oac/context/project/README.md",
   "lines": "12-40",
   "reason": "project workflow context"
 }

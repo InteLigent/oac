@@ -2,7 +2,7 @@
 
 ## Scope
 
-This repository is a Codex-native development and evaluation harness for porting the useful parts of OpenAgentsControl into portable Codex primitives. Do not copy `.opencode/*` layout or OpenCode-specific permission assumptions 1:1.
+This repository is the Codex-native development, evaluation, and packaging source for porting the useful parts of OpenAgentsControl into portable Codex primitives. Do not copy `.opencode/*` layout or OpenCode-specific permission assumptions 1:1.
 
 Primary source reference for OAC behavior:
 
@@ -10,8 +10,15 @@ Primary source reference for OAC behavior:
 
 ## North Star
 
-Follow `.haft/notes/note-20260613-d19744d9.md` and active notes that relate to it, especially `.haft/notes/note-20260623-d89328b2.md`, before expanding the skill set or
-  installer surface. Build practical coding workflow reuse: stable context, controlled planning, explicit approval boundaries, and verification.
+Follow `.haft/notes/note-20260613-d19744d9.md` and active notes that relate to it, especially `.haft/notes/note-20260623-d89328b2.md`, before expanding the skill set or installer surface. Build practical coding workflow reuse: stable context, controlled planning, explicit approval boundaries, and verification.
+
+## OAC Context Root
+
+Use `.oac/context/navigation.md` as the root MVI context index. It is the target-repo context surface for durable project/workflow context, source anchors, and path verification rules.
+
+`navigation.md` is not the workflow route table. Canonical workflow routing lives in `oac-openagent-router`; the context index tells `oac-context-router` and humans where minimum viable context lives.
+
+In this repository, `oac-*` skills remain under `evals/agent-skill-eval/skills-under-test/` for measured development. In installed target repositories, the installer should place working `oac-*` skills under `.agents/skills/` while keeping context under `.oac/context/`.
 
 ## OAC Skills Under Test
 
@@ -61,8 +68,8 @@ When a measured dry run installs one of these skills into an isolated workspace,
 
 ## Python Tooling
 
-- By default in this repository, use `python3.11` when instructions or scripts say `python`.
-- By default in this repository, use `pip3.11` when instructions or scripts say `pip`.
+- By default in this repository, use `.venv-agent-skill-eval/bin/python` when instructions or scripts say `python`.
+- By default in this repository, use `.venv-agent-skill-eval/bin/pip3.11` when instructions or scripts say `pip`.
 - Do not use `python3.8` for measured dry-run tooling unless a specific legacy check explicitly requires it.
 
 ## Measured Dry Runs

@@ -1,7 +1,7 @@
 # OpenAgentsControl Porting Context
 
 Owner: local agent workflow
-Scope: stable routing notes for porting OAC workflow ideas into Codex
+Scope: stable context notes for porting OAC workflow ideas into Codex
 Source corpus: `/Users/vaceslav/Projects/opencode/OpenAgentsControl`
 Valid until: 2026-09-12
 
@@ -10,8 +10,9 @@ Valid until: 2026-09-12
 - OAC's useful transferable mechanism is minimal context selection before complex work.
 - The OpenCode-specific `ContextScout` subagent should not be copied directly into Codex as a mandatory preflight.
 - Codex already has AGENTS.md and skill progressive disclosure; the router should select extra project-pattern docs only when those primitives are not enough.
-- Router output is a ranked list of references. Implementation remains the main agent's work.
+- Context-router output is a ranked list of references. Implementation remains the main agent's work.
 - Context files should capture durable conventions and routing hints, not source-code snapshots.
+- `.oac/context/navigation.md` is the target-repo root MVI context index. Installed `oac-*` skills still live under `.agents/skills/`.
 
 ## OAC Source Anchors
 
@@ -34,7 +35,7 @@ Valid until: 2026-09-12
 ## Translation Rules
 
 - Prefer Codex skills over OpenCode agents when the behavior is procedural and reusable.
-- Prefer `.agents/context/navigation.md` over a large copied `.opencode/context/` tree.
+- Prefer `.oac/context/navigation.md` over a large copied `.opencode/context/` tree.
 - Keep `oac-openagent-router` as route selection only; implementation belongs in focused helper skills.
 - Keep `oac-context-router` read-only; it selects minimum useful project context.
 - Keep `oac-external-docs` temporary/cacheable; do not copy external docs into durable project context.

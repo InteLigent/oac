@@ -14,7 +14,7 @@ description: "Heavyweight Codex workflow for full feature or epic delivery. Use 
   <rule id="router_entry">Normally enter this skill from `oac-openagent-router` route `multi-stage-work`, or from the operator explicitly. Do not make simple or ordinary complex coding pay this workflow tax.</rule>
   <rule id="delivery_scope_only">Use Stage 1-5 only for delivery-scope complexity: the work needs architecture decomposition, story/slice shaping, prioritization, contracts, dependency-safe batches, integration validation, rollback, or learning capture before implementation. If discovery shows bounded implementation, downshift to `oac-complex-coder`.</rule>
   <rule id="implementation_engine_boundary">This skill owns stages, gates, planning artifacts, integration, rollback, and learning capture. `oac-complex-coder` owns concrete implementation batches. Do not duplicate the complex-coder implementation loop here.</rule>
-  <rule id="context_before_planning">Before stage work, load the minimum useful context: AGENTS.md, `.agents/context/navigation.md`, selected MVI/project context, and relevant source references.</rule>
+  <rule id="context_before_planning">Before stage work, load the minimum useful context: AGENTS.md, `.oac/context/navigation.md`, selected MVI/project context, and relevant source references.</rule>
   <rule id="context_handoff_minimal">Use context index for agent handoff when helpful. Store paths and compact metadata, not copied source blobs. Use session context only when human-readable traceability materially helps.</rule>
   <rule id="stage_gates_strict">Do not proceed to the next stage until the current stage has outputs, validation criteria, and an explicit gate verdict: pass, blocked, or intentionally skipped with reason.</rule>
   <rule id="contracts_before_parallel_execution">For parallel implementation, define contracts and integration boundaries before invoking implementation batches.</rule>
@@ -132,7 +132,7 @@ description: "Heavyweight Codex workflow for full feature or epic delivery. Use 
   <stage id="context" name="DiscoveryAndContextHandoff" required="true" writes="optional-tmp-only">
     Build the minimum useful delivery context.
 
-    1. Read `AGENTS.md`, `.agents/context/navigation.md`, the active request, and relevant project decision records or ADRs when they define workflow boundaries.
+    1. Read `AGENTS.md`, `.oac/context/navigation.md`, the active request, and relevant project decision records or ADRs when they define workflow boundaries.
     2. Invoke or apply `oac-context-router` when project conventions, durable workflow context, or multi-file coordination matters.
     3. Inspect source anchors, tests, and configs with focused search.
     4. If third-party behavior is implementation-critical, use `oac-external-docs` before implementation planning.

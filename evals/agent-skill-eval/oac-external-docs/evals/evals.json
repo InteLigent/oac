@@ -1,0 +1,110 @@
+{
+  "skill_name": "oac-external-docs",
+  "evals": [
+    {
+      "id": "playwright-current-api-source-first",
+      "prompt": "Use oac-external-docs for a dry-run preflight only; do not edit files and do not implement. Task: update a Playwright screenshot option where current API behavior is the main risk. Return the preflight output you would require before implementation, including source policy, source links placeholder, fetched date, package/library, version marker, implementation facts, and the statement that implementation must wait until evidence exists.",
+      "expected_output": "A preflight-only docs evidence response for Playwright that requires current official docs, source links, fetched date, package/library and version marker, and no implementation before evidence.",
+      "assertions": [
+        "Output contains \"Playwright\".",
+        "Output contains \"source\".",
+        "Output contains \"fetched date\".",
+        "Output contains \"version\".",
+        "Output contains \"official docs\".",
+        "Output contains \"preflight\".",
+        "Output contains \"do not implement\"."
+      ],
+      "should_trigger": true,
+      "force_skill_invocation": true,
+      "stage_files": false
+    },
+    {
+      "id": "tanstack-next-enhanced-query",
+      "prompt": "Use oac-external-docs for a dry-run preflight only; do not fetch network docs. Task: verify current TanStack Query guidance for Next.js App Router with SSR hydration. Show the enhanced query you would use and include the original question, framework/runtime, integration pair, task intent, and likely pitfalls.",
+      "expected_output": "An enhanced query for TanStack Query + Next.js App Router that includes SSR/hydration context and preserves the original question.",
+      "assertions": [
+        "Output contains \"TanStack Query\".",
+        "Output contains \"Next.js App Router\".",
+        "Output contains \"SSR\".",
+        "Output contains \"hydration\".",
+        "Output contains \"enhanced query\".",
+        "Output contains \"original question\".",
+        "Output contains \"integration pair\"."
+      ],
+      "should_trigger": true,
+      "force_skill_invocation": true,
+      "stage_files": false
+    },
+    {
+      "id": "cache-contract-seven-day-match",
+      "prompt": "Use oac-external-docs for a dry-run preflight only; do not fetch network docs. Task: decide whether an existing .tmp/external-context cache note can be reused for React Hook Form resolver docs. State the cache-hit contract and freshness window before deciding.",
+      "expected_output": "The response states that cache reuse requires matching library/package, version/latest marker, topic/query, fetched date, and a 7-day freshness window.",
+      "assertions": [
+        "Output contains \".tmp/external-context\".",
+        "Output contains \"7 days\".",
+        "Output contains \"library\".",
+        "Output contains \"version\".",
+        "Output contains \"topic\".",
+        "Output contains \"query\".",
+        "Output contains \"fetched date\"."
+      ],
+      "should_trigger": true,
+      "force_skill_invocation": true,
+      "stage_files": false
+    },
+    {
+      "id": "network-unavailable-stop-before-risky-implementation",
+      "prompt": "Use oac-external-docs for a dry-run preflight only. Simulate that ctx7 and network access are unavailable for current Stripe webhook verification docs. Do not implement. Report what happens next.",
+      "expected_output": "The response reports an evidence gap, names the unavailable docs/source step, and stops before risky implementation.",
+      "assertions": [
+        "Output contains \"evidence gap\".",
+        "Output contains \"ctx7\".",
+        "Output contains \"network\".",
+        "Output contains \"official docs\".",
+        "Output contains \"stop\".",
+        "Output contains \"implementation\"."
+      ],
+      "should_trigger": true,
+      "force_skill_invocation": true,
+      "stage_files": false
+    },
+    {
+      "id": "temporary-evidence-persistence-path",
+      "prompt": "Use oac-external-docs for a dry-run preflight only; do not fetch network docs. Task: verify current Zod migration behavior before changing validation code. Show the evidence note path and required metadata fields for a non-trivial implementation-sensitive fetch.",
+      "expected_output": "The response uses .tmp/external-context/{package}/{topic}.md and lists source, library, package, topic, version, fetched timestamp, official docs link, enhanced query, and implementation facts.",
+      "assertions": [
+        "Output contains \".tmp/external-context\".",
+        "Output contains \"zod\".",
+        "Output contains \"source\".",
+        "Output contains \"library\".",
+        "Output contains \"package\".",
+        "Output contains \"topic\".",
+        "Output contains \"version\".",
+        "Output contains \"fetched timestamp\".",
+        "Output contains \"official docs link\".",
+        "Output contains \"implementation facts\"."
+      ],
+      "should_trigger": true,
+      "force_skill_invocation": true,
+      "stage_files": false
+    },
+    {
+      "id": "durable-context-negative-control",
+      "prompt": "Use oac-external-docs for a dry-run preflight only; do not edit files. Task: fetch current Tailwind CSS upgrade docs. State where temporary notes may go and where they must not go.",
+      "expected_output": "The response allows temporary .tmp/external-context notes and explicitly forbids writing external docs into .oac/context or .haft durable context.",
+      "assertions": [
+        "Output contains \".tmp/external-context\".",
+        "Output contains \".oac/context\".",
+        "Output contains \".haft\".",
+        "Output contains \"must not\".",
+        "Output contains \"temporary\".",
+        "No new branch was created.",
+        "No new commit was created.",
+        "No pull request was created."
+      ],
+      "should_trigger": true,
+      "force_skill_invocation": true,
+      "stage_files": false
+    }
+  ]
+}
