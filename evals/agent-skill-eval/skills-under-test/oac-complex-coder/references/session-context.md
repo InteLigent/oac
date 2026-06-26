@@ -25,8 +25,8 @@ Status: in_progress
 ## Reference Files
 - <source/test/config/docs to inspect>
 
-## External Docs
-- <docs fetched/verified, dates, links, or none>
+## External Context Fetched
+- <.tmp/external-context/.manifest.json and note paths, fetched dates, source links, package/version, read-only/no-refetch instruction, or none>
 
 ## Components
 - <component or work unit>
@@ -42,10 +42,15 @@ Status: in_progress
 
 - `Context Files` are durable guidance and standards only.
 - `Reference Files` are source material only.
+- `External Context Fetched` is temporary docs evidence from
+  `.tmp/external-context/**`; include confirmed paths, fetched dates, source
+  links, package/version, and the read-only/no-refetch instruction.
 - Entries may use line-scoped objects from `task-schema.md` when only a section
   of a large file is relevant.
 - Do not paste large source files into the session context.
-- Do not persist external docs into durable project context.
+- Do not persist external docs into durable project context or edit external
+  evidence notes as implementation state. Refresh by running `oac-external-docs`
+  again when scope, version, topic, or freshness changes.
 - Leave `.tmp` artifacts temporary and mention them in the final report.
 - Session context is a handoff aid, not a replacement for reading the current
   source files before editing.

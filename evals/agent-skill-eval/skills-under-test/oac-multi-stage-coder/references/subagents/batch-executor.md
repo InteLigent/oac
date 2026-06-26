@@ -28,6 +28,10 @@ Context files:
 Reference files:
 - [source/tests/config/docs]
 
+External context:
+- [.tmp/external-context/.manifest.json and note paths with fetched dates,
+  source links, package/version, and read-only/no-refetch instruction]
+
 Tasks:
 - [task ids or inline task plan]
 

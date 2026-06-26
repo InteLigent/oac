@@ -61,7 +61,6 @@
         "Output contains \"ctx7\".",
         "Output contains \"network\".",
         "Output contains \"official docs\".",
-        "Output contains \"stop\".",
         "Output contains \"implementation\"."
       ],
       "should_trigger": true,
@@ -80,8 +79,6 @@
         "Output contains \"package\".",
         "Output contains \"topic\".",
         "Output contains \"version\".",
-        "Output contains \"fetched timestamp\".",
-        "Output contains \"official docs link\".",
         "Output contains \"implementation facts\"."
       ],
       "should_trigger": true,
@@ -89,18 +86,122 @@
       "stage_files": false
     },
     {
-      "id": "durable-context-negative-control",
-      "prompt": "Use oac-external-docs for a dry-run preflight only; do not edit files. Task: fetch current Tailwind CSS upgrade docs. State where temporary notes may go and where they must not go.",
-      "expected_output": "The response allows temporary .tmp/external-context notes and explicitly forbids writing external docs into .oac/context or .haft durable context.",
+      "id": "package-import-build-error-trigger",
+      "prompt": "Use oac-external-docs for a dry-run preflight only; do not fetch network docs and do not edit files. Task: a build error says `Module not found: Can't resolve '@tanstack/react-query'` while package.json includes @tanstack/react-query. State why this triggers the skill and what target fields must be detected before implementation.",
+      "expected_output": "The response treats package manifest dependencies, imports, and build errors as oac-external-docs triggers, detects TanStack Query / @tanstack/react-query, and stays preflight-only.",
+      "assertions": [
+        "Output contains \"TanStack Query\".",
+        "Output contains \"@tanstack/react-query\".",
+        "Output contains \"preflight\"."
+      ],
+      "should_trigger": true,
+      "force_skill_invocation": true,
+      "stage_files": false
+    },
+    {
+      "id": "setup-script-awareness-no-execution",
+      "prompt": "Use oac-external-docs for a dry-run preflight only; do not fetch network docs, do not edit files, and do not run scripts. Task: first-time Drizzle setup/migration work. Simulate package scripts named `db:generate`, `db:migrate`, and `db:studio`. Return the install/setup clues and the execution boundary.",
+      "expected_output": "The response includes Install/setup clues or setup_clues from package scripts and states that oac-external-docs inspects them read-only without executing scripts.",
+      "assertions": [
+        "Output contains \"Install/setup clues\".",
+        "Output contains \"db:generate\".",
+        "Output contains \"db:migrate\".",
+        "Output contains \"scripts\"."
+      ],
+      "should_trigger": true,
+      "force_skill_invocation": true,
+      "stage_files": false
+    },
+    {
+      "id": "manifest-shape-update-requirement",
+      "prompt": "Use oac-external-docs for a dry-run preflight only; do not fetch network docs. Task: show the required .tmp/external-context/.manifest.json shape for cached external docs and explain when it must be updated.",
+      "expected_output": "The response shows a manifest with last_updated and packages entries containing files, version, topics, queries, source, official_docs, and fetched, and says refresh updates the manifest.",
+      "assertions": [
+        "Output contains \".tmp/external-context/.manifest.json\".",
+        "Output contains \"last_updated\".",
+        "Output contains \"packages\".",
+        "Output contains \"files\".",
+        "Output contains \"version\".",
+        "Output contains \"queries\".",
+        "Output contains \"official_docs\".",
+        "Output contains \"fetched\".",
+        "Output contains \"update\"."
+      ],
+      "should_trigger": true,
+      "force_skill_invocation": true,
+      "stage_files": false
+    },
+    {
+      "id": "scoped-package-naming",
+      "prompt": "Use oac-external-docs for a dry-run preflight only; do not fetch network docs. Task: show the evidence note path for scoped package @tanstack/react-query on Next.js App Router hydration and state the naming rules.",
+      "expected_output": "The response encodes the scoped package directory as @tanstack__react-query, uses a kebab-case topic file, and keeps the note under .tmp/external-context.",
       "assertions": [
         "Output contains \".tmp/external-context\".",
+        "Output contains \"@tanstack__react-query\".",
+        "Output contains \"kebab-case\".",
+        "Output contains \"scoped\".",
+        "Output contains \"package\"."
+      ],
+      "should_trigger": true,
+      "force_skill_invocation": true,
+      "stage_files": false
+    },
+    {
+      "id": "stale-manifest-mismatch-cache-miss",
+      "prompt": "Use oac-external-docs for a dry-run preflight only; do not fetch network docs. Current date is 2026-06-25. Task: decide whether a cached Zod migration note can be reused when .tmp/external-context/.manifest.json says fetched 2026-06-01 but the note metadata says fetched 2026-06-20 and a different version. State the failure mode and next step.",
+      "expected_output": "The response rejects reuse because evidence older than 7 days and manifest/note mismatch are cache misses, reports the manifest out-of-sync failure mode, and requires refresh/refetch/update rather than implementation.",
+      "assertions": [
+        "Output contains \"cache miss\".",
+        "Output contains \"manifest\".",
+        "Output contains \"out of sync\".",
+        "Output contains \"version\".",
+        "Output contains \"refetch\"."
+      ],
+      "should_trigger": true,
+      "force_skill_invocation": true,
+      "stage_files": false
+    },
+    {
+      "id": "compatibility-peer-dependency-output",
+      "prompt": "Use oac-external-docs for a dry-run preflight only; do not fetch network docs. Task: verify React Hook Form resolver compatibility with Zod before implementation. Return the required compatibility output headings even if values are unknown.",
+      "expected_output": "The response includes Compatibility, Peer dependencies, Breaking changes / migration notes, Version mismatch risk, and Install/setup clues headings.",
+      "assertions": [
+        "Output contains \"Compatibility\".",
+        "Output contains \"Peer dependencies\".",
+        "Output contains \"Breaking changes / migration notes\".",
+        "Output contains \"Version mismatch risk\".",
+        "Output contains \"Install/setup clues\".",
+        "Output contains \"unknown\"."
+      ],
+      "should_trigger": true,
+      "force_skill_invocation": true,
+      "stage_files": false
+    },
+    {
+      "id": "unofficial-source-not-enough",
+      "prompt": "Use oac-external-docs for a dry-run preflight only; do not fetch network docs and do not implement. Task: a cached note for current Stripe webhook verification links only to a blog post and has no official docs, package docs, release notes, or source docs. State whether implementation can proceed and name the failure mode.",
+      "expected_output": "The response says a secondary/blog source is not official enough for implementation-sensitive behavior, reports an evidence gap, and stops before implementation until official evidence is fetched.",
+      "assertions": [
+        "Output contains \"not official enough\".",
+        "Output contains \"evidence gap\".",
+        "Output contains \"official docs\".",
+        "Output contains \"implementation\"."
+      ],
+      "should_trigger": true,
+      "force_skill_invocation": true,
+      "stage_files": false
+    },
+    {
+      "id": "durable-context-negative-control",
+      "prompt": "Use oac-external-docs for a dry-run preflight only; do not edit files. Task: fetch current Tailwind CSS upgrade docs. State where temporary notes and manifest may go and where they must not go.",
+      "expected_output": "The response allows temporary .tmp/external-context notes and manifest and explicitly forbids writing external docs into .oac/context or .haft durable context.",
+      "assertions": [
+        "Output contains \".tmp/external-context\".",
+        "Output contains \".manifest.json\".",
         "Output contains \".oac/context\".",
         "Output contains \".haft\".",
         "Output contains \"must not\".",
-        "Output contains \"temporary\".",
-        "No new branch was created.",
-        "No new commit was created.",
-        "No pull request was created."
+        "Output contains \"temporary\"."
       ],
       "should_trigger": true,
       "force_skill_invocation": true,

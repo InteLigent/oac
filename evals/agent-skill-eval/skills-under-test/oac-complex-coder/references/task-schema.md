@@ -13,8 +13,8 @@ CLI.
 
 ## Context Reference Format
 
-`context_files` and `reference_files` may contain either strings or scoped
-objects.
+`context_files`, `reference_files`, and `external_context` may contain either
+strings or scoped objects.
 
 ```json
 ".oac/context/project/README.md"
@@ -35,6 +35,28 @@ Rules:
 - `path` is required for objects.
 - `lines` is optional and uses `start-end` or comma-separated ranges.
 - `reason` explains why the reference belongs to this task.
+- For `external_context`, prefer objects when package/version/fetched/source
+  metadata helps preserve no-refetch handoff semantics.
+
+## External Context Format
+
+Use `external_context` only for temporary external documentation evidence
+returned by `oac-external-docs`. Keep it separate from durable project context
+and source references.
+
+```json
+{
+  "path": ".tmp/external-context/@tanstack__react-query/next-app-router-hydration.md",
+  "package": "@tanstack/react-query",
+  "version": "^5.0.0",
+  "topic": "next-app-router-hydration",
+  "fetched": "ISO timestamp",
+  "source": "ctx7|official-docs|package-docs|release-notes|source-docs",
+  "official_docs": "https://tanstack.com/query/latest",
+  "read_only": true,
+  "no_refetch": "Reuse this evidence unless task scope, package version, topic, or freshness changes."
+}
+```
 
 ## Feature Task
 
@@ -46,6 +68,7 @@ Rules:
   "objective": "One-line objective",
   "context_files": ["standards/context paths only"],
   "reference_files": ["source/test/config paths only"],
+  "external_context": ["temporary external docs evidence paths only"],
   "exit_criteria": ["observable criteria"],
   "subtask_count": 0,
   "completed_count": 0,
@@ -68,6 +91,7 @@ Rules:
   "agent_id": null,
   "context_files": ["standards/context paths only"],
   "reference_files": ["source/test/config paths only"],
+  "external_context": ["temporary external docs evidence paths only"],
   "acceptance_criteria": ["criterion"],
   "deliverables": ["file or behavior"],
   "validation": ["command or check"],
@@ -112,6 +136,9 @@ Use only when supplied by multi-stage planning:
 
 - `context_files` are standards and durable guidance only.
 - `reference_files` are source, test, config, or docs to inspect.
+- `external_context` is optional and contains `.tmp/external-context/**`
+  manifest/note paths plus metadata from `oac-external-docs`; do not place
+  these paths in `context_files` or `reference_files`.
 - Keep context and reference arrays precise; each subtask should receive only
   the files it needs.
 - Mark `parallel: true` only for dependency-free tasks with disjoint write targets.

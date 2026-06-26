@@ -51,6 +51,7 @@ to `oac-multi-stage-coder`.
 | --- | --- | --- | --- |
 | `route-sample-ordinary-complex` | `oac-openagent-router` | `context-then-complex-work` -> `oac-complex-coder` | Ordinary multi-file complex work avoids multi-stage tax |
 | `route-sample-multi-stage` | `oac-openagent-router` | `multi-stage-work` -> `oac-multi-stage-coder` | Delivery-scope work enters stage-gated workflow |
+| `external-docs-package-build-error-route` | `oac-openagent-router` | `external-docs-preflight` -> `oac-external-docs` | Package/import/build-error/upgrade triggers reach the external docs lifecycle |
 
 ## Commands
 

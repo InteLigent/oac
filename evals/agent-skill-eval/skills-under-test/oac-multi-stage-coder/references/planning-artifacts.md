@@ -29,6 +29,7 @@ status: draft|ready|blocked|skipped
 inputs:
   context_files: []
   reference_files: []
+  external_context: []
   prior_artifacts: []
 assumptions: []
 risks: []
@@ -105,7 +106,8 @@ duplicate the full task schema here.
 
 Required fields:
 
-- `tasks`: id, title, acceptance criteria, deliverables, context/reference files.
+- `tasks`: id, title, acceptance criteria, deliverables, context/reference files,
+  and external context paths when third-party behavior is critical.
 - `dependencies`: task id edges with reasons.
 - `batches`: dependency-safe execution groups.
 - `shared_write_targets`: files or modules that prevent parallel writes.
@@ -170,6 +172,9 @@ Required fields:
 - `selected_tasks`: tasks or batch ids entering implementation.
 - `context_files`: durable standards and workflow references.
 - `reference_files`: source/test/config files to inspect.
+- `external_context`: confirmed `.tmp/external-context/**` evidence paths,
+  fetched dates, source links, package/version, and read-only/no-refetch
+  instruction from `oac-external-docs`.
 - `planning_artifacts`: Stage 1-5 artifact ids and paths or inline summaries.
 - `contracts`: contract ids required for the batch.
 - `acceptance_criteria`: observable completion criteria.

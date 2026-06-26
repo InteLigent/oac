@@ -26,8 +26,9 @@ Skip when implementation is sequential and local boundaries are already clear.
 - prioritized scope and task/batch needs
 - existing API/data/interface patterns
 - security, compatibility, and migration constraints
-- current third-party docs from `oac-external-docs` when external API behavior
-  is implementation-critical
+- current third-party docs from `oac-external-docs` as read-only
+  `external_context` paths when external API behavior is
+  implementation-critical
 
 ## Output Contract
 

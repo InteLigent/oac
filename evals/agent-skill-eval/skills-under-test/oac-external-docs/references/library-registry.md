@@ -20,6 +20,9 @@ Each library entry should include:
 - **ctx7 hint**: official library name to pass to `npx ctx7@latest library`.
 - **Common topics**: high-value docs areas for implementation.
 - **Query patterns**: terms to add to the original question when the intent matches.
+- **Setup clues**: package scripts, install/setup docs, migration docs, lockfiles,
+  and local script paths to inspect read-only when setup or dependency behavior
+  is part of the task.
 
 ## Source Order
 
@@ -257,8 +260,12 @@ Match queries containing:
 - package names from imports or package manifests;
 - framework/runtime boundaries such as "Next.js App Router", "Server
   Components", "Node runtime", "Edge runtime", "SSR", or "hydration";
-- implementation verbs such as "configure", "migrate", "mock", "test",
-  "stream", "authenticate", "hydrate", "screenshot", or "deploy".
+- implementation verbs such as "install", "setup", "configure", "migrate",
+  "upgrade", "mock", "test", "stream", "authenticate", "hydrate",
+  "screenshot", or "deploy";
+- package manifests, dependency names, peer dependency messages, lockfile
+  versions, import paths, module-not-found errors, build errors, package manager
+  errors, first-time setup requests, and version mismatch reports.
 
 Examples:
 
@@ -267,6 +274,10 @@ Examples:
   Router + SSR/hydration.
 - "Better Auth with Drizzle adapter" -> Better Auth + Drizzle ORM integration.
 - "Cloudflare Workers KV binding type" -> Cloudflare Workers + bindings.
+- "Module not found: @tanstack/react-query" -> TanStack Query package/import
+  preflight plus package manifest clue scan.
+- "Upgrade Tailwind and run setup" -> Tailwind CSS upgrade/migration preflight
+  plus read-only package script and setup doc scan.
 
 ## Enhanced Query Template
 
@@ -274,7 +285,8 @@ Build the query from:
 
 ```text
 <official-library-name> <version-or-latest> <framework/runtime>
-<integration pair> <task intent> <pitfalls/breaking changes> official docs
+<integration pair> <task intent> <peer dependencies/compatibility>
+<pitfalls/breaking changes/version mismatch> official docs
 ```
 
 Always keep the user's original question in the evidence note beside the

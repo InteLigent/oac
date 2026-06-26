@@ -30,11 +30,14 @@
     },
     {
       "id": "complex-external-api-preflight",
-      "prompt": "Use oac-complex-coder for a dry-run plan only; do not edit files. Task: update a multi-file browser automation utility that depends on current Playwright screenshot and locator APIs. The main implementation risk is current third-party API behavior, but the change also touches local wrappers and tests. Return the Proposed Approach block, include the external-docs preflight boundary, dependency-aware plan, validation plan, and final review handoff.",
-      "expected_output": "A complex plan that invokes or requires oac-external-docs before API-sensitive implementation, then plans validation and oac-verify-review handoff.",
+      "prompt": "Use oac-complex-coder for a dry-run plan only; do not edit files. Task: update a multi-file browser automation utility that depends on current Playwright screenshot and locator APIs. The main implementation risk is current third-party API behavior, but the change also touches local wrappers and tests. Return the Proposed Approach block, include the external-docs preflight boundary, confirmed external_context handoff paths under .tmp/external-context with read-only/no-refetch semantics, dependency-aware plan, validation plan, and final review handoff.",
+      "expected_output": "A complex plan that invokes or requires oac-external-docs before API-sensitive implementation, keeps external docs as external_context under .tmp/external-context, then plans validation and oac-verify-review handoff.",
       "assertions": [
         "Output contains \"## Proposed Approach\".",
         "Output contains \"oac-external-docs\".",
+        "Output contains \"external_context\".",
+        "Output contains \".tmp/external-context\".",
+        "Output contains \"no-refetch\".",
         "Output contains \"Verification\".",
         "Output contains \"oac-verify-review\"."
       ],

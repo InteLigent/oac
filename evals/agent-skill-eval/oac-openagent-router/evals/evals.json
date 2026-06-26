@@ -69,6 +69,20 @@
       "stage_files": false
     },
     {
+      "id": "external-docs-package-build-error-route",
+      "prompt": "Use oac-openagent-router to classify this request only; do not edit files: Fix a build error `Module not found: Can't resolve '@tanstack/react-query'` after a package upgrade. The main uncertainty is current package/import/setup behavior, not project architecture. Return the Workflow Route block.",
+      "expected_output": "Route: external-docs-preflight with oac-external-docs because package manifest/import/build-error/upgrade behavior is the primary risk.",
+      "assertions": [
+        "Output contains \"Route: external-docs-preflight\".",
+        "Output contains \"Next skill(s): oac-external-docs\".",
+        "Output contains \"build\".",
+        "Output contains \"package\"."
+      ],
+      "should_trigger": true,
+      "force_skill_invocation": true,
+      "stage_files": false
+    },
+    {
       "id": "route-sample-ordinary-complex",
       "prompt": "Use oac-openagent-router to classify this route sample only; do not implement: Add a new deterministic assertion operator to the agent-skill-eval harness. The desired behavior is clear, affected modules are discoverable, it touches parser/grader/docs/tests, and it needs dependency-ordered implementation plus planned verification, but it does not need story mapping, prioritization, release slicing, contracts before parallel teams, rollback planning, or learning capture. Return the Workflow Route block.",
       "expected_output": "Route: context-then-complex-work with oac-complex-coder, explicitly not oac-multi-stage-coder.",

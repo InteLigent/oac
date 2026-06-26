@@ -27,7 +27,7 @@ description: "Heavyweight Codex workflow for complex coding tasks. Use for multi
     Use for MVI-style project context selection. It is read-only and returns a small ranked context set. Do not make it mandatory for trivial edits.
   </component>
   <component name="external-docs-preflight" tool="oac-external-docs">
-    Use as external documentation preflight for current third-party behavior. Respect Codex network and escalation boundaries.
+    Use as external documentation preflight for current third-party behavior. Respect Codex network and escalation boundaries. Consume confirmed `.tmp/external-context/**` evidence paths as read-only `external_context`, not as durable context or source references.
   </component>
   <component name="task-breakdown" tool="references/subagents/task-manager.md plus references/task-schema.md">
     Use for resumable or multi-batch task breakdown. For smaller complex work, keep an inline dependency-ordered plan.
@@ -90,10 +90,11 @@ description: "Heavyweight Codex workflow for complex coding tasks. Use for multi
     2. Invoke or apply `oac-context-router` when project conventions, durable workflow context, or multi-file coordination matters.
     3. Inspect target files, nearby patterns, tests, callers, configs, and build scripts with `rg`, `rg --files`, and focused reads.
     4. For dependency or install work, check existing scripts first (`scripts/`, `bin/`, package manager scripts, setup docs) before external docs.
-    5. Invoke `oac-external-docs` when current external behavior is part of the implementation risk.
-    6. Capture context files separately from source reference files:
+    5. Invoke `oac-external-docs` when current external behavior is part of the implementation risk. Capture confirmed manifest/note paths, fetched dates, source links, package/version, and no-refetch instruction.
+    6. Capture context files, source reference files, and external evidence separately:
        - `context_files`: durable standards, conventions, and workflow docs.
        - `reference_files`: source files, tests, configs, package files, existing implementation examples.
+       - `external_context`: temporary `.tmp/external-context/**` docs evidence paths with metadata.
   </stage>
 
   <stage id="2" name="Propose" required="true">
@@ -105,7 +106,7 @@ description: "Heavyweight Codex workflow for complex coding tasks. Use for multi
     Components: <functional units or files/modules>
     Mode: direct-complex | session-tracked
     Context: <key context files and source references loaded>
-    External docs: none | <libraries/docs required>
+    External docs: none | <confirmed .tmp/external-context paths, fetched dates, source links, read-only/no-refetch instruction>
     Execution: <inline steps or dependency batches>
     Verification: <tests/lint/typecheck/review commands or gaps>
     Approval boundary: <anything requiring explicit approval>
@@ -136,8 +137,8 @@ description: "Heavyweight Codex workflow for complex coding tasks. Use for multi
     ## Reference Files
     - <source/test/config files to inspect>
 
-    ## External Docs
-    - <docs fetched/verified, dates, links, or none>
+    ## External Context Fetched
+    - <.tmp/external-context/.manifest.json and note paths, fetched dates, source links, package/version, read-only/no-refetch instruction, or none>
 
     ## Components
     - <component list>
@@ -166,6 +167,7 @@ description: "Heavyweight Codex workflow for complex coding tasks. Use for multi
       Rules:
       - `context_files` are standards and durable guidance only.
       - `reference_files` are source material only.
+      - `external_context` contains temporary external docs evidence only; do not mix it into `context_files` or `reference_files`.
       - Use the line-scoped object format from `references/task-schema.md` for large context or reference files when helpful.
       - Mark `parallel: true` only when there are no dependencies and no shared write targets.
       - Keep task field semantics and enhanced fields centralized in `references/task-schema.md`; do not duplicate a competing schema here.

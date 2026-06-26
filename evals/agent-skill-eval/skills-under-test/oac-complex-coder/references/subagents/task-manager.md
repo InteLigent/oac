@@ -24,6 +24,8 @@ Do not use when a short inline plan is enough.
 - feature slug and objective
 - context files: standards/workflow docs only
 - reference files: source/tests/config/docs to inspect
+- external context: temporary `.tmp/external-context/**` evidence paths and
+  metadata from `oac-external-docs`, when third-party behavior is critical
 - optional planning outputs: architecture, stories, priorities, contracts, ADRs
 - scope, constraints, and approval boundaries
 
@@ -56,6 +58,8 @@ Do not use when a short inline plan is enough.
 
 - Do not mix standards/workflow docs into `reference_files`.
 - Do not mix source/test/config files into `context_files`.
+- Do not mix `.tmp/external-context/**` evidence into `context_files` or
+  `reference_files`; keep it in `external_context`.
 - Do not create `.tmp/sessions/**`; session context belongs to the orchestrator.
 - Do not depend on an external task CLI. Status can be tracked directly in
   JSON or in the current plan.

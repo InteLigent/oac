@@ -29,7 +29,7 @@ description: Top-level Codex task router. Use when deciding whether a request sh
     Prompt text may request approval, but Codex sandbox/permission rules are the real enforcement boundary. Ask before destructive actions, remote mutation, dependency/network operations that require escalation, or major refactors.
   </rule>
   <rule id="external_docs_boundary">
-    If current third-party library/API/SDK behavior is the primary risk, use `oac-external-docs` as a preflight before implementation. If project conventions or internal coverage may affect how the external API should be used, route through `oac-context-router` first.
+    If current third-party library/API/SDK/tool behavior is the primary risk, use `oac-external-docs` as a preflight before implementation. This includes user-named libraries, package manifest dependencies, import/build errors, dependency/package-manager errors, first-time setup, install/config work, version upgrades, and migrations. If project conventions or internal coverage may affect how the external API should be used, route through `oac-context-router` first.
   </rule>
   <rule id="context_boundary">
     If project-specific patterns are likely to matter, route to `oac-context-router` before implementation.
@@ -65,7 +65,7 @@ description: Top-level Codex task router. Use when deciding whether a request sh
 
 <tier level="2" desc="Routing Evaluation">
   <step id="1" name="ClassifyIntent">
-    Determine whether the request is read-only, implementation, verification/review, external-doc-sensitive, or complex coding work.
+    Determine whether the request is read-only, implementation, verification/review, external-doc-sensitive, or complex coding work. Treat third-party package names in prompts, manifests, imports, build errors, install/setup requests, dependency errors, upgrades, and migrations as external-doc-sensitive when current behavior is part of the implementation risk.
   </step>
   <step id="2" name="AssessContextRisk">
     Classify context risk as low, medium, or high.
@@ -97,7 +97,7 @@ description: Top-level Codex task router. Use when deciding whether a request sh
   <route id="context-then-simple-edit" trigger="simple implementation but medium/high context risk">
     Invoke `oac-context-router`, read selected MVI/context, then perform the one/few-file edit via native Codex tools. Run focused verification.
   </route>
-  <route id="external-docs-preflight" trigger="third-party package/framework/SDK/API current behavior matters and external API behavior is the primary risk">
+  <route id="external-docs-preflight" trigger="third-party package/framework/SDK/API/tool current behavior matters; package manifest/import/build/dependency/setup/install/upgrade/migration behavior is the primary risk">
     Invoke `oac-external-docs`, use fetched/verified docs, then return to simple-local-edit, context-then-simple-edit, or context-then-complex-work. If project conventions or internal coverage may matter, run `oac-context-router` before this preflight.
   </route>
   <route id="context-then-complex-work" trigger="multi-file feature, architecture change, unclear dependency order, high uncertainty, or planned verification needed">

@@ -16,6 +16,7 @@ description: "Heavyweight Codex workflow for full feature or epic delivery. Use 
   <rule id="implementation_engine_boundary">This skill owns stages, gates, planning artifacts, integration, rollback, and learning capture. `oac-complex-coder` owns concrete implementation batches. Do not duplicate the complex-coder implementation loop here.</rule>
   <rule id="context_before_planning">Before stage work, load the minimum useful context: AGENTS.md, `.oac/context/navigation.md`, selected MVI/project context, and relevant source references.</rule>
   <rule id="context_handoff_minimal">Use context index for agent handoff when helpful. Store paths and compact metadata, not copied source blobs. Use session context only when human-readable traceability materially helps.</rule>
+  <rule id="external_context_before_planning">When third-party behavior is implementation-critical, get confirmed `.tmp/external-context/**` paths from `oac-external-docs` before implementation planning and pass them through as read-only `external_context`.</rule>
   <rule id="stage_gates_strict">Do not proceed to the next stage until the current stage has outputs, validation criteria, and an explicit gate verdict: pass, blocked, or intentionally skipped with reason.</rule>
   <rule id="contracts_before_parallel_execution">For parallel implementation, define contracts and integration boundaries before invoking implementation batches.</rule>
   <rule id="architecture_decisions_explicit">Use the architecture decision gate to detect architecture-binding choices. Do not create autonomous ADRs or binding decisions here; use the project's available reasoning/decision process or ask the operator for an explicit decision.</rule>
@@ -99,6 +100,7 @@ description: "Heavyweight Codex workflow for full feature or epic delivery. Use 
   - @implementation_engine_boundary
   - @context_before_planning
   - @context_handoff_minimal
+  - @external_context_before_planning
   - @stage_gates_strict
   - @contracts_before_parallel_execution
   - @architecture_decisions_explicit
@@ -135,7 +137,7 @@ description: "Heavyweight Codex workflow for full feature or epic delivery. Use 
     1. Read `AGENTS.md`, `.oac/context/navigation.md`, the active request, and relevant project decision records or ADRs when they define workflow boundaries.
     2. Invoke or apply `oac-context-router` when project conventions, durable workflow context, or multi-file coordination matters.
     3. Inspect source anchors, tests, and configs with focused search.
-    4. If third-party behavior is implementation-critical, use `oac-external-docs` before implementation planning.
+    4. If third-party behavior is implementation-critical, use `oac-external-docs` before implementation planning and capture confirmed `.tmp/external-context/.manifest.json` plus note paths, fetched dates, source links, package/version, and no-refetch instruction.
     5. Create optional handoff artifacts only when they improve coordination:
        - `.tmp/context-index/{feature}.json` for compact agent handoff.
        - `.tmp/sessions/{session-id}/context.md` for human-readable trace.
@@ -234,6 +236,7 @@ description: "Heavyweight Codex workflow for full feature or epic delivery. Use 
        - `implementation.handoff.v1` summary
        - selected context files
        - reference files
+       - external_context paths from `oac-external-docs` when third-party behavior is implementation-critical
        - task/subtask files or inline batch plan
        - contracts and acceptance criteria
        - approval boundaries
